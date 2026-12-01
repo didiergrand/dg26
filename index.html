@@ -102,6 +102,10 @@
   .gavis__card figcaption b { color: var(--ink); }
   @media (min-width: 640px) and (max-width: 1279px) { .gavis .grid > .card.span-3 { grid-column: auto / span 6; } }
   @media (max-width: 639px) { .gavis__card { padding: var(--s-5); } }
+  /* under the hero buttons: the way to the express diagnosis */
+  .hero__diag { margin: var(--s-5) 0 0; font: 400 var(--t-body)/1.4 var(--font-text); color: var(--ink); }
+  .hero__diag a { color: var(--p-action); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  .offres .plan__list a { text-decoration: underline; text-underline-offset: 3px; }
   /* the three offers as plan cards: the price set large, one row height; the follow-up line under them */
   .offres .plan { padding: var(--s-6); }
   .card.plan > .plan__price { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-4) 0 0; font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--ink); max-width: none; }
@@ -186,6 +190,7 @@
       <div class="nav__item"><a class="nav__link" href="./#competences">Compétences</a></div>
       <div class="nav__item"><a class="nav__link" href="./#realisations">Réalisations</a></div>
       <div class="nav__item"><a class="nav__link" href="./#engagement">Avis</a></div>
+      <div class="nav__item"><a class="nav__link" href="diagnostic-express">Diagnostic gratuit</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="contact">Me contacter</a>
@@ -209,6 +214,7 @@
           <a class="btn btn--primary" href="contact">Parlons de votre projet<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#offres">Voir mes offres</a>
         </div>
+        <p class="hero__diag">Vous avez déjà un site&nbsp;? <a href="diagnostic-express">Diagnostic&nbsp;gratuit&nbsp;→</a></p>
       </div>
       <div class="hero__media span-6 start-7">
         <img src="images/didier-grand.jpg" alt="Portrait de Didier Grand" width="1400" height="1400" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="Didier Grand">
@@ -261,7 +267,7 @@
             <li>Nouveau design et nouvelle structure</li>
             <li>Vos contenus repris et améliorés</li>
             <li>Parfait sur mobile</li>
-            <li>Un diagnostic gratuit pour commencer</li>
+            <li><a href="diagnostic-express">Un diagnostic gratuit</a> pour commencer</li>
           </ul>
         </article>
       </div>

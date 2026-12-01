@@ -445,3 +445,21 @@ body.cb-open .sticky-cta { display: none; }
 .q-stars { display: block; margin-bottom: 12px; color: #f5b301; letter-spacing: 2px; font-size: 16px; }
 .q-more { margin: 24px 0 0; text-align: center; font-weight: 600; }
 .q-more a { color: inherit; text-underline-offset: 4px; }
+
+/* ---------- Page diagnostic express ---------- */
+.refonte--express { align-items: start; }
+.refonte--express h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.04; margin: 16px 0 20px; text-wrap: balance; }
+.refonte--express .gets { margin-top: 28px; }
+.diag .diag-title { font-size: 26px; line-height: 1.15; letter-spacing: -0.3px; margin: 14px 0 18px; outline: none; }
+.diag [hidden] { display: none; }
+/* petit écran : le formulaire vient juste après le texte, avant la liste et le portrait */
+@media (max-width: 1000px) {
+  .refonte--express { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .refonte--express .refonte-txt { display: contents; }
+  .refonte--express .chip { align-self: flex-start; }
+  .refonte--express .diag { margin-top: 28px; scroll-margin-top: 90px; }
+  .refonte--express .gets, .refonte--express .direct { order: 1; }
+}
+/* pages Site vitrine et Refonte : l'encart mène à la page diagnostic express */
+.diag--link > p { font-size: 17px; line-height: 1.5; margin: 0 0 22px; }
+.diag--link .btn { width: 100%; }

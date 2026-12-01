@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/figtree.css">
-  <link rel="stylesheet" href="css/vitrine.css?v=19">
+  <link rel="stylesheet" href="css/vitrine.css?v=21">
   <link rel="stylesheet" href="css/vitrine-theme.css?v=5">
   <script type="application/ld+json">
   {
@@ -59,6 +59,7 @@
       <div class="nav__item"><a class="nav__link" href="site-sur-mesure">Sur mesure</a></div>
       <div class="nav__item"><a class="nav__link" href="site-vitrine">Site vitrine</a></div>
       <div class="nav__item"><a class="nav__link" href="refonte" aria-current="page">Refonte</a></div>
+      <div class="nav__item"><a class="nav__link" href="diagnostic-express">Diagnostic gratuit</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="contact">Me contacter</a>
@@ -79,7 +80,7 @@
         <h1>Votre site a pris un coup de vieux&nbsp;? <span class="price price--wrap">Je le modernise, sans repartir de zéro.</span></h1>
         <p class="sub">Nouveau design, nouvelle structure, vos contenus repris et améliorés, sans perdre votre place sur Google. <strong>Dès CHF 3’600.–</strong>, avec un diagnostic gratuit pour commencer.</p>
         <div class="actions">
-          <a class="btn btn-lg btn-arrow js-cta" data-cta="hero" href="#diagnostic">Demander un diagnostic gratuit</a>
+          <a class="btn btn-lg btn-arrow js-cta" data-cta="hero" href="diagnostic-express">Demander un diagnostic gratuit</a>
           <a class="btn-ghost" href="#etapes">Voir le déroulement</a>
         </div>
         <p class="has-site">Pas encore de site&nbsp;? <a href="site-vitrine">Site vitrine dès CHF 100.– / mois →</a></p>
@@ -123,27 +124,11 @@
         <p class="lead">Vous vous reconnaissez&nbsp;? Envoyez-moi l’adresse de votre site&nbsp;: je l’analyse et je vous dis, <strong>gratuitement et sans engagement</strong>, ce qui mérite d’être refait.</p>
       </div>
 
-      <div class="diag" id="diagnostic">
-        <form class="js-mini" action="diagnostic.php" method="post" novalidate data-lead="diagnostic-refonte">
-          <span class="chip accent">Gratuit et sans engagement</span>
-          <h3>Diagnostic gratuit de votre site</h3>
-          <p>J’analyse votre site actuel et je vous envoie mes recommandations sous 48&nbsp;h.</p>
-          <label>Adresse de votre site<input type="text" name="site" placeholder="www.votre-entreprise.ch" autocomplete="url" inputmode="url" required></label>
-          <label>Votre nom<input type="text" name="nom" autocomplete="name" required></label>
-          <label>E-mail ou téléphone<input type="text" name="contact" autocomplete="email" required></label>
-          <input type="hidden" name="origine" class="js-origine" value="page refonte">
-          <input type="hidden" name="page" value="refonte">
-          <label class="hp" aria-hidden="true">Ne pas remplir<input type="text" name="societe_web" tabindex="-1" autocomplete="off"></label>
-          <button class="btn btn-lg btn-arrow" type="submit">Recevoir mon diagnostic</button>
-          <p class="msg" role="status" aria-live="polite"></p>
-          <noscript><p class="msg">Ce formulaire a besoin de JavaScript. Écrivez-moi à <a href="mailto:dg@digitalgarage.ch">dg@digitalgarage.ch</a> ou appelez le 078 653 58 90.</p></noscript>
-          <p class="fine">Vos données servent uniquement à vous répondre. <a href="confidentialite">Protection des données</a></p>
-        </form>
-        <div class="diag-ok mini-ok" hidden>
-          <span class="ok-ico" aria-hidden="true">✓</span>
-          <h3>Merci, c’est noté&nbsp;!</h3>
-          <p>J’analyse votre site et je vous réponds sous 48&nbsp;h avec mes recommandations.</p>
-        </div>
+      <div class="diag diag--link" id="diagnostic">
+        <span class="chip accent">Gratuit et sans engagement</span>
+        <h3>Diagnostic gratuit de votre site</h3>
+        <p>J’analyse votre site actuel et je vous envoie mes recommandations sous 48&nbsp;h.</p>
+        <a class="btn btn-lg btn-arrow js-cta" data-cta="diagnostic" href="diagnostic-express">Recevoir mon diagnostic</a>
       </div>
     </div>
   </section>
@@ -225,7 +210,7 @@
           <p class="billing">Devis fixe après notre rendez-vous</p>
           <p class="desc">Pour un site qui doit vraiment évoluer&nbsp;: plus de pages, des contenus à réorganiser, des fonctionnalités particulières.</p>
           <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Design sur mesure, validé sur maquette</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nouvelle structure et contenus améliorés</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Redirections pour garder votre place sur Google</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Formation à la mise en ligne</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vous êtes propriétaire de votre site</span></li></ul>
-          <a class="btn btn-lg btn-arrow js-cta" data-cta="tarif" href="#diagnostic">Demander un diagnostic gratuit</a>
+          <a class="btn btn-lg btn-arrow js-cta" data-cta="tarif" href="diagnostic-express">Demander un diagnostic gratuit</a>
         </div>
         <div class="plan">
           <h3>Formule site vitrine</h3>
@@ -339,7 +324,7 @@
       <span class="chip"><span class="dot" aria-hidden="true"></span><span>Réponse sous 48&nbsp;h</span></span>
       <h2 id="cta-final">Et si votre site redevenait votre meilleur commercial&nbsp;?</h2>
       <p>Envoyez-moi l’adresse de votre site. Je vous dis gratuitement ce qui peut être amélioré, puis nous en parlons si vous le souhaitez.</p>
-      <a class="btn btn-lg btn-light btn-arrow js-cta" data-cta="final" href="#diagnostic">Demander un diagnostic gratuit</a>
+      <a class="btn btn-lg btn-light btn-arrow js-cta" data-cta="final" href="diagnostic-express">Demander un diagnostic gratuit</a>
       <p class="small">Vous préférez en parler&nbsp;? <a href="tel:+41786535890">078 653 58 90</a> · <a href="mailto:dg@digitalgarage.ch">dg@digitalgarage.ch</a></p>
     </div>
   </section>
@@ -348,7 +333,7 @@
 
 <div class="sticky-cta" id="sticky-cta">
   <p class="t"><b>Diagnostic gratuit</b>Réponse sous 48&nbsp;h</p>
-  <a class="btn js-cta" data-cta="sticky" href="#diagnostic">Je le demande</a>
+  <a class="btn js-cta" data-cta="sticky" href="diagnostic-express">Je le demande</a>
 </div>
 
 <footer class="footer closing" aria-labelledby="close-h">
@@ -383,53 +368,15 @@
 </footer>
 
 <script>
+  // Garde la provenance (utm_…) d'une pub jusqu'au formulaire de diagnostic
+  if (location.search.includes("utm_")) document.querySelectorAll('a[href="diagnostic-express"]').forEach(a => { a.href += location.search; });
+
   // Suivi des clics (fonctionne si le pixel Meta ou Google Analytics est installé).
-  document.querySelectorAll(".js-cta").forEach(a => a.addEventListener("click", e => {
+  document.querySelectorAll(".js-cta").forEach(a => a.addEventListener("click", () => {
     const where = a.dataset.cta;
     if (window.fbq) fbq("trackCustom", "ClicDiagnostic", { content_name: "refonte", placement: where });
     if (window.gtag) gtag("event", "select_content", { content_type: "cta", event_category: "refonte", event_label: where });
-    // descend au formulaire et place le curseur dans le premier champ
-    const form = document.querySelector("#diagnostic form");
-    if (!form || form.hidden || a.getAttribute("href") !== "#diagnostic") return;
-    e.preventDefault();
-    document.getElementById("diagnostic").scrollIntoView({ behavior: "smooth", block: "center" });
-    setTimeout(() => form.site.focus({ preventScroll: true }), 500);
   }));
-
-  // Formulaire de diagnostic : envoi sans quitter la page
-  (function () {
-    const q = new URLSearchParams(location.search);
-    const debut = Date.now(); // sert à écarter les robots qui envoient en moins de 3 secondes
-    document.querySelectorAll(".js-mini").forEach(form => {
-      const box = form.parentElement, msg = form.querySelector(".msg"), btn = form.querySelector("button[type=submit]");
-      const label = btn.textContent;
-      if (q.get("utm_campaign")) form.querySelector(".js-origine").value = "pub " + q.get("utm_campaign");
-      const done = () => { form.hidden = true; box.querySelector(".mini-ok").hidden = false; };
-      if (q.get("envoi") === "ok" && location.hash === "#" + box.id) done();
-
-      form.addEventListener("submit", async e => {
-        e.preventDefault();
-        msg.textContent = "";
-        const empty = [...form.querySelectorAll("[required]")].find(i => !i.value.trim());
-        if (empty) { msg.textContent = "Merci de remplir tous les champs."; empty.focus(); return; }
-        btn.disabled = true; btn.textContent = "Envoi…";
-        try {
-          const body = new FormData(form);
-          body.append("duree", Date.now() - debut);
-          const r = await fetch(form.action, { method: "POST", body, headers: { Accept: "application/json" } });
-          const data = await r.json();
-          if (!data.ok) throw { serveur: data.message };
-          done();
-          if (window.fbq) fbq("track", "Lead", { content_name: form.dataset.lead });
-          if (window.gtag) gtag("event", "generate_lead", { event_category: form.dataset.lead });
-        } catch (err) {
-          if (err && err.serveur) msg.textContent = err.serveur;
-          else msg.innerHTML = "L’envoi n’a pas fonctionné. Vous pouvez aussi m’écrire à <a href=\"mailto:dg@digitalgarage.ch\">dg@digitalgarage.ch</a> ou appeler le <a href=\"tel:+41786535890\">078 653 58 90</a>.";
-          btn.disabled = false; btn.textContent = label;
-        }
-      });
-    });
-  })();
 
   // Barre d'action mobile : apparaît après le premier écran, se cache sur le formulaire et le CTA final
   (function () {
