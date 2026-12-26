@@ -1,10 +1,10 @@
 <?php
-/* Mini formulaires des pages site-vitrine.html, diagnostic-express.html, refonte.html, site-sur-mesure.html, communes.html et de l'accueil :
+/* Mini formulaires des pages site-essentiel, diagnostic-express, site-sur-mesure, communes et contact :
    - type « diagnostic » (par défaut) : adresse du site, nom, contact ;
-   - type « rendez-vous » : formule choisie, nom, contact ;
+   - type « rendez-vous » (Site essentiel) : nom, contact ;
    - type « express » (diagnostic-express.html) : adresse du site, nom,
      e-mail obligatoire, téléphone facultatif ;
-   - type « projet » (accueil) : nom, contact, entreprise facultative, description du projet.
+   - type « projet » (contact, site sur mesure, communes) : nom, contact, entreprise facultative, description du projet.
    Envoie la demande par e-mail à Didier, puis répond en JSON (envoi en JS)
    ou redirige vers la page (si JavaScript est désactivé).
 
@@ -16,7 +16,7 @@
 
 const DESTINATAIRE = "dg@digitalgarage.ch";
 const EXPEDITEUR   = "noreply@digitalgarage.ch"; // doit être une adresse du domaine hébergé
-const RETOUR       = "site-vitrine.html";
+const RETOUR       = "site-essentiel";
 
 const DELAI_MIN_MS   = 3000; // un humain met plus de 3 secondes à remplir le formulaire
 const MAX_PAR_IP     = 3;    // envois par adresse IP…
@@ -25,8 +25,10 @@ const MAX_PAR_JOUR   = 30;   // envois au total sur 24 heures
 // Compteur des envois. L'extension .php et la première ligne « exit » empêchent de le lire depuis le web.
 const COMPTEUR = __DIR__ . "/envois-compteur.php";
 
+date_default_timezone_set("Europe/Zurich"); // heure suisse dans les e-mails
+
 $type = in_array($_POST["type"] ?? "", ["rendez-vous", "projet", "express"], true) ? $_POST["type"] : "diagnostic";
-$ancre = ["rendez-vous" => "demande", "projet" => "contact", "diagnostic" => "diagnostic", "express" => "diagnostic"][$type];
+$ancre = ["rendez-vous" => "demande", "projet" => "projet", "diagnostic" => "diagnostic", "express" => "diagnostic"][$type];
 $json = isset($_SERVER["HTTP_ACCEPT"]) && strpos($_SERVER["HTTP_ACCEPT"], "application/json") !== false;
 $secours = "Vous pouvez m’écrire directement à dg@digitalgarage.ch ou appeler le 078 653 58 90.";
 
@@ -38,9 +40,8 @@ function reponse($ok, $message, $json) {
     echo json_encode(["ok" => $ok, "message" => $message]);
   } else {
     global $type;
-    // la page Refonte a son propre formulaire de diagnostic : on y revient
-    $pages = ["diagnostic-express" => "diagnostic-express.html", "refonte" => "refonte.html", "sur-mesure" => "site-sur-mesure.html", "communes" => "communes.html"];
-    $page = $pages[$_POST["page"] ?? ""] ?? ($type === "projet" ? "./" : RETOUR);
+    $pages = ["diagnostic-express" => "diagnostic-express", "sur-mesure" => "site-sur-mesure", "communes" => "communes"];
+    $page = $pages[$_POST["page"] ?? ""] ?? ($type === "projet" ? "contact" : RETOUR);
     header("Location: " . $page . "?envoi=" . ($ok ? "ok" : "erreur") . "#" . $ancre, true, 303);
   }
   exit;
@@ -80,7 +81,7 @@ if ($type === "express") {
 }
 // La description du projet garde ses retours à la ligne (elle va seulement dans le corps du message)
 $message = isset($_POST["message"]) ? mb_substr(trim(str_replace("\r", "", (string) $_POST["message"])), 0, 3000) : "";
-$formules = ["Essentiel", "Confort", "Plus", "Je ne sais pas encore"];
+$formules = ["Essentiel"];
 
 if ($nom === "" || $contact === "") reponse(false, "Merci de remplir tous les champs.", $json);
 if ($type === "express" && !filter_var($contact, FILTER_VALIDATE_EMAIL)) reponse(false, "Merci d’indiquer un e-mail valable : c’est là que je vous envoie le diagnostic.", $json);
@@ -118,14 +119,13 @@ if ($fp && flock($fp, LOCK_EX)) {
 if ($type === "projet") {
   $sujet = "Nouveau projet : " . $nom . ($entreprise !== "" ? " (" . $entreprise . ")" : "");
   $corps = "Nouvelle demande de projet\n\n"
-         . ($entreprise !== "" ? "Entreprise : " . $entreprise . "\n" : "");
+         . ($entreprise !== "" ? "Entreprise ou commune : " . $entreprise . "\n" : "");
 } elseif ($type === "rendez-vous") {
-  $sujet = "Site vitrine, formule " . $formule . " : " . $nom;
-  $corps = "Nouvelle demande de rendez-vous pour un site vitrine\n\n"
-         . "Formule : " . $formule . "\n";
+  $sujet = "Site essentiel : " . $nom;
+  $corps = "Nouvelle demande de rendez-vous pour un Site essentiel\n\n";
 } elseif ($type === "express") {
-  $sujet = "Diagnostic express : " . $site;
-  $corps = "Nouvelle demande de diagnostic express\n\n"
+  $sujet = "Diagnostic : " . $site;
+  $corps = "Nouvelle demande de diagnostic\n\n"
          . "Site actuel : " . $site . "\n";
 } else {
   $sujet = "Diagnostic gratuit : " . $site;
@@ -135,7 +135,7 @@ if ($type === "projet") {
 $corps .= "Nom : " . $nom . "\n"
        . "Contact : " . $contact . "\n"
        . ($telephone !== "" ? "Téléphone : " . $telephone . "\n" : "")
-       . "Provenance : " . ($origine !== "" ? $origine : "site-vitrine") . "\n"
+       . "Provenance : " . ($origine !== "" ? $origine : "site") . "\n"
        . "Date : " . date("d.m.Y H:i") . "\n"
        . ($message !== "" ? "\nProjet :\n" . $message . "\n" : "");
 

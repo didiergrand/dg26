@@ -1,500 +1,80 @@
 <!doctype html>
-<html lang="fr" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Création de site internet en Veveyse | Digitalgarage – Didier Grand</title>
-<meta name="description" content="Gestion de projets web, sites vitrines, suivi et accompagnement pour les communes, PME et associations de la Veveyse, de Fribourg et de Suisse romande.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Création de site internet en Veveyse et Suisse romande | Digitalgarage</title>
+<meta name="description" content="Sites internet clairs et utiles pour les PME et les communes romandes : premier site, refonte ou projet sur mesure, avec un seul interlocuteur en Veveyse.">
+<link rel="canonical" href="https://www.digitalgarage.ch/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Création de site internet en Veveyse | Digitalgarage – Didier Grand">
-<meta property="og:description" content="Gestion de projets web, sites vitrines, suivi et accompagnement pour les communes, PME et associations de la Veveyse, de Fribourg et de Suisse romande.">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Digitalgarage">
+<meta property="og:title" content="Création de site internet en Veveyse et Suisse romande">
+<meta property="og:description" content="Sites internet clairs et utiles pour les PME et les communes romandes : premier site, refonte ou projet sur mesure, avec un seul interlocuteur en Veveyse.">
 <meta property="og:image" content="https://www.digitalgarage.ch/images/og-image.png">
 <meta property="og:url" content="https://www.digitalgarage.ch/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://www.digitalgarage.ch/">
+<meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/figtree.css">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="css/shared.css?v=4">
-<link rel="stylesheet" href="css/site-motion.css?v=1">
-<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
-<!-- page CSS: only what sits inside a visual (the logo, the vitrine wall, tool icons) and the cookie banner of js/consent.js -->
-<style>
-  /* the vitrine row of the work list: eight client sites as one wall inside the frame */
-  .frame > .wall.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; overflow: hidden; background: var(--g-dark, #26251e); }
-  .wall[hidden] { display: none; }
-  .wall > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-  /* tools named in the skills: real icons beside their names */
-  .tools { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  /* the skills' paragraphs use the whole text column */
-  [data-moment="pinned-chapters"] .mo-pc__step p { max-width: none; }
-  /* the chapters' pictures keep the moment's frame, whatever the file's own size */
-  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img { height: auto; }
-  /* the hero's headline keeps whole words */
-  .hero h1 { hyphens: manual; -webkit-hyphens: manual; }
-  /* at rest on a tablet the skills section holds two whole screens */
-  @media (min-width: 640px) and (max-width: 1023px) { main > #competences:not(.is-live) { min-height: 200svh; } }
-  .tools .pill .ic { --ic-s: 16px; }
-  /* the work rows link to their case pages */
-  #realisations .rows a { color: inherit; text-decoration: none; }
-  #realisations .rows .rows__name { font: var(--display-weight) var(--t-card)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
-  /* from 1024 the method's photograph and the quotes' pictures run down to the section's foot */
-  @media (min-width: 1024px) {
-    #methode .wrap.grid { grid-template-rows: minmax(0, 1fr); align-content: stretch; }
-  }
-  /* the clients' names set large, run on as one paragraph of type */
-  .names { list-style: none; margin: 0 0 var(--s-7); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5);
-    font: var(--display-weight) var(--t-h3)/1.25 var(--font-display); letter-spacing: var(--display-tracking); }
-  .names li:not(:last-child)::after { content: "/"; margin-left: var(--s-5); color: var(--muted); }
-  #clients .frame { min-height: 200px; }
-  @media (max-width: 1023px) { main .frame--photo.frame--fill { --ratio: 75%; height: auto; } #clients .frame { --ratio: 50%; } #realisations .frame--photo.frame--fill { --ratio: 56.25%; } }
-  @media (max-width: 639px) { #clients .frame { --ratio: 75%; } #realisations .frame--photo.frame--fill { --ratio: 75%; } }
-  /* the quotes' pictures grow shallower as the screen narrows, so each quote stays on its screen */
-  /* a phone: the work section's two groups keep their full height and stack */
-  @media (max-width: 639px) { #realisations .wrap > *, #realisations .group > .fill { flex: none; } }
-  /* a phone: the headline a step smaller and one hero button, so the first screen holds the portrait */
-  @media (max-width: 639px) { .hero h1 { font-size: 36px; } .hero .btn--secondary { display: none; } }
-  #realisations .rows a { display: block; padding-block: var(--s-2); }
-  /* the clients' logos, white on the dark band, running slowly; a pause button, still under reduced motion */
-  .clogos { position: relative; overflow: hidden; margin: 0 0 var(--s-7); flex: none; padding-block: var(--s-2); }
-  .clogos__track { display: flex; width: max-content; animation: clogos-run 50s linear infinite; }
-  .clogos__track ul { display: flex; align-items: center; gap: 80px; height: 72px; min-height: 72px; margin: 0; padding: 0 40px; list-style: none; }
-  .clogos__track li { flex: none; }
-  .clogos__track img { display: block; height: 52px; width: auto; max-width: none; }
-  .logo-txt { display: flex; align-items: center; gap: 12px; font: 500 16px/1.15 var(--font-text); color: #fff; white-space: nowrap; }
-  .logo-word { font: 600 24px/1 var(--font-text); color: #fff; white-space: nowrap; letter-spacing: -0.01em; }
-  .clogos:hover .clogos__track, .clogos.is-paused .clogos__track { animation-play-state: paused; }
-  .clogos__pause { position: absolute; right: 0; bottom: 0; font: 500 13px/1 var(--font-text); color: var(--p-inv-ink); background: var(--p-inv-bg); border: 1px solid var(--p-inv-muted); border-radius: 999px; padding: 6px 12px; min-height: 32px; cursor: pointer; opacity: 0; transition: opacity .2s; }
-  .clogos:hover .clogos__pause, .clogos__pause:focus-visible, .clogos.is-paused .clogos__pause { opacity: 1; }
-  @keyframes clogos-run { to { transform: translateX(-50%); } }
-  @media (max-width: 639px) { .clogos__track ul { height: 60px; min-height: 60px; } .clogos__track img { height: 40px; } .clogos__track ul { gap: 48px; padding: 0 24px; } .clogos__pause { opacity: 1; position: static; margin-top: var(--s-4); } }
-  @media (prefers-reduced-motion: reduce) {
-    .clogos__track { animation: none; width: auto; } .clogos__track ul { flex-wrap: wrap; gap: var(--s-6) var(--s-8); padding: 0; }
-    .clogos__track ul[aria-hidden] { display: none; } .clogos__pause { display: none; }
-  }
-  /* the clients' words: two cards, the quote set large, the client's logo in ink beside the name */
-  .avis__card { margin: 0; padding: var(--s-7); gap: var(--s-5); justify-content: space-between; }
-  .avis__mark { display: block; height: 0.5em; font: 400 96px/1 var(--font-display); color: var(--p-action); }
-  .avis__card blockquote { margin: 0; font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); text-wrap: pretty; }
-  .avis__who { display: flex; align-items: center; gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--line); font: 400 var(--t-small)/1.45 var(--font-text); color: var(--ink); }
-  .avis__who img { height: 36px; width: auto; max-width: 120px; object-fit: contain; filter: brightness(0); opacity: .85; flex: none; }
-  @media (max-width: 639px) { .avis__card { padding: var(--s-5); } .avis__card blockquote { font-size: 20px; } .avis__mark { font-size: 72px; } }
-  /* the Google reviews: a head line with the score and the link, then four short cards */
-  .gavis { margin-top: var(--s-6); }
-  /* six reviews do not fit one screen: the section grows with its content instead of overlapping the footer */
-  #engagement { height: auto; min-height: 100vh; min-height: 100svh; }
-  .gavis__head--top { margin-top: calc(-1 * var(--s-3)); }
-  .gavis__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-bottom: var(--s-5); }
-  .gavis__title { margin: 0; font: 400 var(--t-body)/1.4 var(--font-text); color: var(--ink); }
-  .gavis__stars { color: #f5b301; letter-spacing: 2px; }
-  .gavis__card { margin: 0; padding: var(--s-6); gap: var(--s-4); justify-content: space-between; }
-  .gavis__card blockquote { margin: 0; flex: 1; font: 400 var(--t-body)/1.5 var(--font-text); color: var(--ink); text-wrap: pretty; }
-  .gavis__card figcaption { padding-top: var(--s-4); border-top: 1px solid var(--line); font: 400 var(--t-small)/1.45 var(--font-text); color: var(--ink-muted, var(--ink)); }
-  .gavis__card figcaption b { color: var(--ink); }
-  @media (min-width: 640px) and (max-width: 1279px) { .gavis .grid > .card.span-3 { grid-column: auto / span 6; } }
-  @media (max-width: 639px) { .gavis__card { padding: var(--s-5); } }
-  /* under the hero buttons: the way to the express diagnosis */
-  .hero__diag { margin: var(--s-5) 0 0; font: 400 var(--t-body)/1.4 var(--font-text); color: var(--ink); }
-  .hero__diag a { color: var(--p-action); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-  .offres .plan__list a { text-decoration: underline; text-underline-offset: 3px; }
-  /* the three offers as plan cards: the price set large, one row height; the follow-up line under them */
-  .offres .plan { padding: var(--s-6); }
-  .card.plan > .plan__price { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-4) 0 0; font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--ink); max-width: none; }
-  .card.plan > .plan__price small { font: 400 var(--t-small)/1 var(--font-text); letter-spacing: 0; color: var(--muted); }
-  .card.plan > .plan__for { margin-top: var(--s-3); }
-  .offres .plan__btn { margin-top: var(--s-5); }
-  .offres .plan__btn--primary { background: var(--p-action); color: var(--p-action-ink); }
-  .offres .plan__list { gap: var(--s-2); margin-top: var(--s-5); }
-  @media (max-width: 639px) { .offres .plan__list { display: none; } .card.plan > .plan__price { font-size: 36px; } }
-  .suivi__both .rows__name, .suivi__both .rows__value { font-weight: 700; }
-  #suivi .rows__value { white-space: nowrap; max-width: none; }
-  .suivi__note { margin: var(--s-5) 0 0; color: var(--muted); max-width: 60ch; }
-  .suivi__note a { color: var(--ink); text-decoration: underline; }
-  @media (min-width: 640px) and (max-width: 1023px) { #offres { --h: 2 } }
-  @media (min-width: 1024px) and (max-width: 1279px) { #offres .grid > .card { grid-column: span 4; } }
-  @media (max-width: 639px) { #offres { --hm: 2 } }
-</style>
-
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="stylesheet" href="css/sombre.css?v=22">
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://www.digitalgarage.ch/#entreprise", "@type": "ProfessionalService", "name": "Digitalgarage", "url": "https://www.digitalgarage.ch/", "telephone": "+41786535890", "email": "dg@digitalgarage.ch", "address": {"@type": "PostalAddress", "addressLocality": "St-Martin", "postalCode": "1609", "addressRegion": "FR", "addressCountry": "CH"}, "alternateName": "Digitalgarage – Didier Grand", "description": "Sites internet clairs et utiles pour les PME et les communes romandes : premier site, refonte ou projet sur mesure, avec un seul interlocuteur en Veveyse.", "image": "https://www.digitalgarage.ch/images/og-image.png", "logo": "https://www.digitalgarage.ch/images/apple-touch-icon.png", "priceRange": "Dès CHF 1’200.– par an", "areaServed": ["Veveyse", "Gruyère", "Glâne", "Canton de Fribourg", "Riviera vaudoise", "Canton de Vaud", "Suisse romande"], "founder": {"@type": "Person", "name": "Didier Grand", "jobTitle": "Designer web et chef de projet, diplôme fédéral de Web Project Manager", "sameAs": ["https://www.linkedin.com/in/didiergrand/"]}, "sameAs": ["https://www.facebook.com/digitalgarage.ch", "https://www.instagram.com/digitalgarage.ch/", "https://www.linkedin.com/in/didiergrand/"]}</script>
+<!-- Pixel Meta (vide = désactivé). Chargé par js/consent.js, sauf si le visiteur a refusé. -->
+<script>window.META_PIXEL_ID = "29340630575566348";</script>
 <script src="js/consent.js?v=3" defer></script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://www.digitalgarage.ch/#entreprise",
-  "name": "Digitalgarage",
-  "alternateName": "Digitalgarage – Didier Grand",
-  "url": "https://www.digitalgarage.ch/",
-  "description": "Création de sites internet pour PME, artisans, indépendants et associations en Veveyse, dans le canton de Fribourg et en Suisse romande.",
-  "image": "https://www.digitalgarage.ch/images/og-image.png",
-  "logo": "https://www.digitalgarage.ch/images/apple-touch-icon.png",
-  "telephone": "+41786535890",
-  "email": "dg@digitalgarage.ch",
-  "priceRange": "Dès CHF 100.– / mois",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "St-Martin",
-    "postalCode": "1609",
-    "addressRegion": "FR",
-    "addressCountry": "CH"
-  },
-  "areaServed": [
-    "Veveyse",
-    "Gruyère",
-    "Glâne",
-    "Canton de Fribourg",
-    "Riviera vaudoise",
-    "Suisse romande"
-  ],
-  "founder": {
-    "@type": "Person",
-    "name": "Didier Grand",
-    "jobTitle": "Web Project Manager avec diplôme fédéral",
-    "sameAs": [
-      "https://www.linkedin.com/in/didiergrand/"
-    ]
-  },
-  "sameAs": [
-    "https://www.facebook.com/digitalgarage.ch",
-    "https://www.instagram.com/digitalgarage.ch/",
-    "https://www.linkedin.com/in/didiergrand/"
-  ]
-}
-</script>
 </head>
 <body>
-<!-- type: service (one person hired for web projects: UX, frontend, project management)
-     deal: hero split (photo and film dealt first: the portrait is 1024px wide, under the 1920 a full-bleed photo needs, and there is no film),
-           palette stone-blueprint (warm stone like the desk wood and paper of a studio, the blue of a blueprint beside the navy logo),
-           type figtree, nav nav-mega, close close-type (close-photo dealt first: every client photograph is already used once above), footer footer-columns, rhythm dark-band, buttons solid, mark: the client's own logo
-     moments: pinned-chapters in #competences -->
-
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="./" aria-label="Accueil Digitalgarage">
-      <svg viewBox="0 0 45 45" aria-hidden="true"><circle cx="22.5" cy="22.5" r="22.5" fill="#fff"/><path d="M8.842 35.587c0 .8.65 1.45 1.45 1.45h13.069L8.842 22.518Z" fill="#111727"/><path d="M23.361 7.998H10.292c-.8 0-1.45.65-1.45 1.45v13.07h13.069c.8 0 1.45.65 1.45 1.45v13.069c8.016 0 14.52-6.504 14.52-14.52 0-8.015-6.504-14.519-14.52-14.519" fill="#111727"/></svg><span class="nav__name">Didier Grand</span></a>
-    <nav class="nav__links" aria-label="Navigation principale">
-      <div class="nav__item"><a class="nav__link" href="./#offres">Offres</a></div>
-      <div class="nav__item"><a class="nav__link" href="./#competences">Compétences</a></div>
-      <div class="nav__item"><a class="nav__link" href="./#realisations">Réalisations</a></div>
-      <div class="nav__item"><a class="nav__link" href="./#engagement">Avis</a></div>
-      <div class="nav__item"><a class="nav__link" href="diagnostic-express">Diagnostic gratuit</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="contact">Me contacter</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="w">
+  <a class="logo" href="#main" aria-label="Digitalgarage, accueil"><svg viewBox="8 7 31 31" aria-hidden="true"><path fill="currentColor" d="M8.842 35.587c0 .8.65 1.45 1.45 1.45h13.069L8.842 22.518Z"/><path fill="currentColor" d="M23.361 7.998H10.292c-.8 0-1.45.65-1.45 1.45v13.07h13.069c.8 0 1.45.65 1.45 1.45v13.069c8.016 0 14.52-6.504 14.52-14.52 0-8.015-6.504-14.519-14.52-14.519"/></svg><span>Digitalgarage</span></a>
+  <nav aria-label="Navigation principale"><a href="#main">Accueil</a><a href="#offres">Offres</a><a href="realisations">Réalisations</a><a href="#temoignages">Témoignages</a><a href="contact">Contact</a></nav>
+  <a class="btn" href="contact">Parlons de votre site</a>
+  <details class="mm"><summary>Menu</summary><div><a href="#main">Accueil</a><a href="#offres">Offres</a><a href="realisations">Réalisations</a><a href="#temoignages">Témoignages</a><a href="contact">Contact</a></div></details>
 </header>
+<main id="main">
+  <section class="hero w">
+    <h1 aria-label="Un site web pour être trouvé, compris et contacté">Un site web<br>pour être<br><span class="rot" aria-hidden="true"><span class="on">trouvé</span><span>compris</span><span>contacté</span></span></h1>
+    <div class="hero__b"><p>J’accompagne les PME et les communes romandes dans la création de sites web clairs et utiles.</p><p>Didier Grand, designer web et chef de projet, St-Martin (FR)</p></div>
+    <div class="hero__r"><div class="pic"><img src="images/didier-grand.jpg" alt="Portrait de Didier Grand" width="1600" height="1600"></div><a class="tile" href="diagnostic-express"><svg class="arr" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h30v30M40 8 8 40" fill="none" stroke="currentColor" stroke-width="7"/></svg><span class="bal">Demander un diagnostic de votre site web</span></a></div>
+  </section>
+  <section class="logos w" aria-label="Ils me font confiance"><div class="track"><ul><li><img src="images/logos/jcis-forum-2026.png" alt="JCIS Forum 2026" width="327" height="120"></li><li><img src="images/logos/remaufens.png" alt="Commune de Remaufens" width="338" height="120"></li><li><img src="images/logos/semsales.png" alt="Commune de Semsales" width="445" height="120"></li><li><img src="images/logos/attalens.png" alt="Commune d’Attalens" width="281" height="120"></li><li><img src="images/logos/st-martin.png" alt="Commune de Saint-Martin" width="388" height="120"></li><li class="logo-txt"><img src="images/logos/granges.png" alt="" width="120" height="120"><span>Commune de<br>Granges</span></li><li class="logo-txt"><img src="images/logos/bossonnens.png" alt="" width="102" height="120"><span>Commune de<br>Bossonnens</span></li><li><img src="images/logos/hotel-le-manoir.png" alt="Hôtel Le Manoir" width="165" height="120"></li><li><img src="images/logos/etude-mooser.svg" alt="Étude Mooser" width="226" height="157"></li><li><img src="images/logos/edelparc26.png" alt="EDEL’PARC 26" width="179" height="120"></li><li><img src="images/logos/garage-girard.png" alt="Garage Girard" width="287" height="120"></li><li><img src="images/logos/vuichard.png" alt="J. Vuichard SA" width="282" height="120"></li><li><img src="images/logos/demierre.png" alt="Demierre Entretien et Mécanique" width="129" height="120"></li></ul><ul aria-hidden="true"><li><img src="images/logos/jcis-forum-2026.png" alt="" width="327" height="120"></li><li><img src="images/logos/remaufens.png" alt="" width="338" height="120"></li><li><img src="images/logos/semsales.png" alt="" width="445" height="120"></li><li><img src="images/logos/attalens.png" alt="" width="281" height="120"></li><li><img src="images/logos/st-martin.png" alt="" width="388" height="120"></li><li class="logo-txt"><img src="images/logos/granges.png" alt="" width="120" height="120"><span>Commune de<br>Granges</span></li><li class="logo-txt"><img src="images/logos/bossonnens.png" alt="" width="102" height="120"><span>Commune de<br>Bossonnens</span></li><li><img src="images/logos/hotel-le-manoir.png" alt="" width="165" height="120"></li><li><img src="images/logos/etude-mooser.svg" alt="" width="226" height="157"></li><li><img src="images/logos/edelparc26.png" alt="" width="179" height="120"></li><li><img src="images/logos/garage-girard.png" alt="" width="287" height="120"></li><li><img src="images/logos/vuichard.png" alt="" width="282" height="120"></li><li><img src="images/logos/demierre.png" alt="" width="129" height="120"></li></ul></div><button class="pause" type="button">Pause</button></section>
 
-<main id="top">
-
-  <!-- HERO: split, the portrait on the right -->
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Sites internet · Veveyse et Suisse romande</p>
-        <h1 id="hero-h">Design web et gestion de projet</h1>
-        <p class="hero__lead">Pour les communes, entreprises et associations de la région&nbsp;: je conçois votre site, je le mets en ligne et je m’en occupe ensuite. Basé à St-Martin, en Veveyse.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="contact">Parlons de votre projet<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#offres">Voir mes offres</a>
-        </div>
-        <p class="hero__diag">Vous avez déjà un site&nbsp;? <a href="diagnostic-express">Diagnostic&nbsp;gratuit&nbsp;→</a></p>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="images/didier-grand.jpg" alt="Portrait de Didier Grand" width="1400" height="1400" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="Didier Grand">
-        <div class="ly-float">
-          <div class="ly-float__row ly-float__row--stack"><span>Diplôme fédéral</span><span>20+ ans d’expérience web</span></div>
-          <div class="ly-float__title">Didier Grand</div>
-        </div>
-      </div>
-    </div></div>
+  <section class="sec w why" aria-labelledby="why">
+    <h2 id="why">Un beau site ne suffit pas.</h2>
+    <p class="say">Il faut qu’on vous <b>trouve</b>, qu’on vous <b>comprenne</b> et qu’on puisse facilement vous <b>contacter</b>.</p>
+    <div class="st s1"><b>Trouvé</b><p>Votre site parle avec les mots que les gens utilisent vraiment pour vous chercher.</p></div>
+    <div class="st s2"><b>Compris</b><p>En quelques secondes, on comprend ce que vous faites, pour qui et ce qui vous distingue.</p></div>
+    <div class="st s3"><b>Contacté</b><p>Chaque visiteur trouve l’information et sait comment vous joindre.</p></div>
   </section>
 
-  <!-- OFFRES: three ways to work together, a card each with its picture and its link -->
-  <section class="section" id="offres" aria-labelledby="offres-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="offres-h">Trois offres, selon votre projet</h2>
-        <p>Un site sur mesure, un site vitrine ou un nouveau design pour votre site actuel, avec un seul interlocuteur.</p>
-      </div>
-      <div class="grid grid--top offres">
-        <article class="card card--plan plan span-4">
-          <h3 class="plan__name">Site vitrine</h3>
-          <p class="plan__price"><small>dès</small>CHF 100.–<small>/ mois</small></p>
-          <p class="plan__for">Pour les indépendants, petites PME et associations.</p>
-          <a class="plan__btn" href="site-vitrine">Voir l’offre site vitrine</a>
-          <ul class="plan__list">
-            <li>Aucun frais de départ</li>
-            <li>En ligne 2 semaines après le rendez-vous</li>
-            <li>Aide à la rédaction et mises à jour incluses</li>
-            <li>Engagement de 24 mois</li>
-          </ul>
-        </article>
-        <article class="card card--plan plan is-featured span-4">
-          <h3 class="plan__name">Site sur mesure <span class="plan__badge">Communes et PME</span></h3>
-          <p class="plan__price"><small>dès</small>CHF 9'600.–</p>
-          <p class="plan__for">Pour les communes, institutions et entreprises établies.</p>
-          <a class="plan__btn plan__btn--primary" href="site-sur-mesure">Voir l’offre sur mesure</a>
-          <ul class="plan__list">
-            <li>Atelier de cadrage et analyse des besoins</li>
-            <li>Design sur mesure, validé avec vous</li>
-            <li>Réalisation et coordination des développeurs</li>
-            <li>Formation de votre équipe</li>
-          </ul>
-        </article>
-        <article class="card card--plan plan span-4">
-          <h3 class="plan__name">Refonte</h3>
-          <p class="plan__price"><small>dès</small>CHF 3'600.–</p>
-          <p class="plan__for">Pour un site existant qui a pris un coup de vieux.</p>
-          <a class="plan__btn" href="refonte">Voir l’offre refonte</a>
-          <ul class="plan__list">
-            <li>Nouveau design et nouvelle structure</li>
-            <li>Vos contenus repris et améliorés</li>
-            <li>Parfait sur mobile</li>
-            <li><a href="diagnostic-express">Un diagnostic gratuit</a> pour commencer</li>
-          </ul>
-        </article>
-      </div>
-    </div>
+  <section class="sec w pale" id="offres" aria-labelledby="off">
+    <p class="lab">Offres</p><h2 id="off">Trois offres pour votre projet</h2>
+    <p class="intro">Un premier site, une refonte ou un projet sur mesure, avec un seul interlocuteur du début à la fin.</p>
+    <div class="plans"><article class="plan"><h3>Site essentiel</h3><p class="cost">CHF 1’200.– <small>par an</small></p><p class="fine">Hébergement et nom de domaine non compris. Engagement de 2 ans.</p><p class="txt">Pour les indépendants, petites PME et associations qui ont besoin d’un site simple et bien fait. Je le crée à vos couleurs, puis je m’en occupe toute l’année : vous vous concentrez sur votre métier.</p><a class="btn" href="site-essentiel">Voir l’offre Site essentiel <span aria-hidden="true">→</span></a><ul><li><span>Jusqu’à 6 pages, avec aide à la rédaction</span></li><li><span>Première version 2 semaines après le rendez-vous</span></li><li><span>Maintenance technique comprise</span></li><li><span>6 heures de modifications par an</span></li></ul></article><article class="plan plan--on"><h3>Refonte et visibilité</h3><p class="cost"><small>dès</small> CHF 3’600.–</p><p class="fine">Devis fixe après notre rendez-vous.</p><p class="txt">Pour un site qui a pris un coup de vieux, et que les moteurs de recherche et les assistants IA trouvent mal. Je le redessine et je le réécris pour qu’il amène à nouveau des contacts.</p><a class="btn" href="refonte">Voir l’offre Refonte et visibilité <span aria-hidden="true">→</span></a><ul><li><span><a href="diagnostic-express">Un diagnostic gratuit</a> pour commencer</span></li><li><span>Nouveau design et nouvelle structure</span></li><li><span>Vos contenus repris et améliorés</span></li><li><span>Vos anciennes adresses redirigées</span></li><li><span>Parfait sur mobile</span></li></ul></article><article class="plan"><h3>Site sur mesure</h3><p class="cost"><small>dès</small> CHF 9’600.–</p><p class="fine">Devis fixe après l’atelier de cadrage.</p><p class="txt">Pour les communes, institutions et entreprises établies qui partent de zéro ou veulent tout changer. On définit d’abord ensemble vos besoins et ceux de vos visiteurs, puis je dessine le site autour.</p><a class="btn" href="site-sur-mesure">Voir l’offre Site sur mesure <span aria-hidden="true">→</span></a><ul><li><span>Atelier de cadrage et analyse des besoins</span></li><li><span>Design sur mesure, validé avec vous</span></li><li><span>Réalisation et coordination des développeurs</span></li><li><span>Formation de votre équipe</span></li></ul></article></div>
+    <div class="after"><p><b>Et après la mise en ligne ?</b> Pour une refonte ou un site sur mesure, je peux assurer le suivi : maintenance ou 6 heures de modifications, CHF 720.– par an chacune, CHF 1’200.– par an les deux.</p><p><b>Vous représentez une commune ?</b> Découvrez comment je travaille avec les communes de la région. <a href="communes">Voir la page communes</a></p></div>
   </section>
 
-  <!-- SUIVI: after launch, two yearly services and the pair, as rows with their price -->
-  <section class="section" id="suivi" aria-labelledby="suivi-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="suivi-h">Et après la mise en ligne&nbsp;?</h2>
-          <p>Je garde votre site à jour et je fais vos modifications. Vous choisissez ce dont vous avez besoin, ou vous gérez tout vous-même.</p>
-        </div>
-      </div>
-      <div class="span-6 start-7">
-        <ul class="rows suivi">
-          <li><span class="rows__name">Maintenance technique</span><p>Mises à jour de WordPress, du thème et des extensions, sauvegardes et sécurité.</p><span class="rows__value">CHF 720.– / an</span></li>
-          <li><span class="rows__name">Modifications de contenu</span><p>6 heures par an, à utiliser quand vous voulez&nbsp;: textes, photos, actualités, nouvelles pages.</p><span class="rows__value">CHF 720.– / an</span></li>
-          <li class="suivi__both"><span class="rows__name">Les deux</span><p>La maintenance et 6 heures de modifications par an.</p><span class="rows__value">CHF 1’200.– / an</span></li>
-        </ul>
-        <p class="suivi__note">Pour les sites que j’ai créés. Au-delà des 6 heures, CHF 120.– de l’heure. Votre site a été fait par quelqu’un d’autre&nbsp;? Je commence par un audit de départ, sur devis. Déjà compris dans l’abonnement <a href="site-vitrine">site vitrine</a>. <a href="contact">Parlons-en</a></p>
-      </div>
-    </div>
+  <section class="sec" id="realisations" aria-labelledby="rea">
+    <div class="w ph"><div><p class="lab">Réalisations</p><h2 id="rea">Des sites qui servent la région</h2></div><div class="ctl"><button type="button" data-d="-1" aria-label="Projets précédents">←</button><button type="button" data-d="1" aria-label="Projets suivants">→</button></div></div>
+    <ul class="car" tabindex="0" aria-label="Projets"><li><a href="remaufens"><span class="shot"><img src="images/vitrine/remaufens.webp" alt="Site internet : Commune de Remaufens" width="1200" height="750" loading="lazy"></span><span class="pn">Commune de Remaufens<i>Commune</i></span><span class="pd">Refonte complète · Voir le projet</span></a></li><li><div><span class="shot"><img src="images/vitrine/etude-mooser.webp" alt="Site internet : Étude Mooser" width="1200" height="750" loading="lazy"></span><span class="pn">Étude Mooser<i>Avocats et notaire</i></span><span class="pd">Bulle</span></div></li><li><div><span class="shot"><img src="images/vitrine/hotel-lemanoir.webp" alt="Site internet : Hôtel Le Manoir" width="1200" height="750" loading="lazy"></span><span class="pn">Hôtel Le Manoir<i>Hôtel-restaurant</i></span><span class="pd">Vaulruz</span></div></li><li><a href="site-web-jcis-forum-2026"><span class="shot"><img src="images/vitrine/jcis-forum.webp" alt="Site internet : JCIS Forum 2026" width="1200" height="750" loading="lazy"></span><span class="pn">JCIS Forum 2026<i>Événement national</i></span><span class="pd">En ligne en deux mois · Voir le projet</span></a></li><li><div><span class="shot"><img src="images/vitrine/semsales.webp" alt="Site internet : Commune de Semsales" width="1200" height="750" loading="lazy"></span><span class="pn">Commune de Semsales<i>Commune</i></span><span class="pd">Veveyse</span></div></li><li><div><span class="shot"><img src="images/vitrine/garage-girard.webp" alt="Site internet : Garage Girard" width="1200" height="750" loading="lazy"></span><span class="pn">Garage Girard<i>Garage automobile</i></span><span class="pd">Romont</span></div></li></ul>
+    <p class="w all"><a class="btn" href="realisations">Voir toutes les réalisations <span aria-hidden="true">→</span></a></p>
   </section>
 
-  <!-- CLIENTS: the names set large, then the region they come from as a wide picture -->
-  <section class="section ground-inverse" id="clients" aria-labelledby="clients-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="clients-h">Mes clients</h2>
-        <p>Communes, PME, associations et événements de la région&nbsp;: chaque projet reçoit la même exigence. Project Management, UX/UI Design et Frontend, du design au code avec Figma, React et WordPress.</p>
-      </div>
-      <div class="clogos" data-logos>
-        <div class="clogos__track">
-          <ul aria-label="Clients"><li><img src="images/logos/jcis-forum-2026.png" alt="JCIS Forum 2026" width="327" height="120" loading="lazy"></li><li><img src="images/logos/remaufens.png" alt="Commune de Remaufens" width="338" height="120" loading="lazy"></li><li><img src="images/logos/semsales.png" alt="Commune de Semsales" width="445" height="120" loading="lazy"></li><li><img src="images/logos/attalens.png" alt="Commune d’Attalens" width="281" height="120" loading="lazy"></li><li><img src="images/logos/st-martin.png" alt="Commune de Saint-Martin" width="388" height="120" loading="lazy"></li><li class="logo-txt"><img src="images/logos/granges.png" alt="" width="120" height="120" loading="lazy"><span>Commune de<br>Granges</span></li><li class="logo-txt"><img src="images/logos/bossonnens.png" alt="" width="102" height="120" loading="lazy"><span>Commune de<br>Bossonnens</span></li><li><img src="images/logos/hotel-le-manoir.png" alt="Hôtel Le Manoir" width="165" height="120" loading="lazy"></li><li><img src="images/logos/etude-mooser.svg" alt="Étude Mooser" width="226" height="157" loading="lazy"></li><li><img src="images/logos/edelparc26.png" alt="EDEL’PARC 26" width="179" height="120" loading="lazy"></li><li><img src="images/logos/garage-girard.png" alt="Garage Girard" width="287" height="120" loading="lazy"></li><li><img src="images/logos/vuichard.png" alt="J. Vuichard SA" width="282" height="120" loading="lazy"></li><li><img src="images/logos/demierre.png" alt="Demierre Entretien et Mécanique" width="129" height="120" loading="lazy"></li></ul>
-          <ul aria-hidden="true"><li><img src="images/logos/jcis-forum-2026.png" alt="" width="327" height="120" loading="lazy"></li><li><img src="images/logos/remaufens.png" alt="" width="338" height="120" loading="lazy"></li><li><img src="images/logos/semsales.png" alt="" width="445" height="120" loading="lazy"></li><li><img src="images/logos/attalens.png" alt="" width="281" height="120" loading="lazy"></li><li><img src="images/logos/st-martin.png" alt="" width="388" height="120" loading="lazy"></li><li class="logo-txt"><img src="images/logos/granges.png" alt="" width="120" height="120" loading="lazy"><span>Commune de<br>Granges</span></li><li class="logo-txt"><img src="images/logos/bossonnens.png" alt="" width="102" height="120" loading="lazy"><span>Commune de<br>Bossonnens</span></li><li><img src="images/logos/hotel-le-manoir.png" alt="" width="165" height="120" loading="lazy"></li><li><img src="images/logos/etude-mooser.svg" alt="" width="226" height="157" loading="lazy"></li><li><img src="images/logos/edelparc26.png" alt="" width="179" height="120" loading="lazy"></li><li><img src="images/logos/garage-girard.png" alt="" width="287" height="120" loading="lazy"></li><li><img src="images/logos/vuichard.png" alt="" width="282" height="120" loading="lazy"></li><li><img src="images/logos/demierre.png" alt="" width="129" height="120" loading="lazy"></li></ul>
-        </div>
-        <button class="clogos__pause" type="button" aria-pressed="false">Pause</button>
-      </div>
-      <div class="frame frame--photo fill">
-        <img class="frame__img" src="images/home/chatel-st-denis.webp" width="1600" height="800" alt="La grand-rue de Châtel-St-Denis au crépuscule, en Veveyse" loading="lazy" style="object-position: 50% 62%" data-source="client" data-subject="Châtel-St-Denis">
-      </div>
-    </div>
+  <section class="sec w pale" aria-labelledby="met">
+    <div class="met"><div class="met__l"><p class="lab">Méthode</p><h2 id="met">On clarifie avant de dessiner</h2><p>Un seul interlocuteur, du premier rendez-vous au suivi. À chaque étape, vous savez où on en est.</p></div>
+    <ol><li class="stp" style="top:100px"><div><h3>Comprendre</h3><p>Vos clients, leurs questions et les mots qu’ils tapent pour vous chercher.</p></div><b aria-hidden="true">01</b></li><li class="stp" style="top:114px"><div><h3>Clarifier</h3><p>Votre offre dite simplement, et les pages rangées dans le bon ordre.</p></div><b aria-hidden="true">02</b></li><li class="stp" style="top:128px"><div><h3>Dessiner</h3><p>Un design à votre image. Vous le validez avant la réalisation.</p></div><b aria-hidden="true">03</b></li><li class="stp" style="top:142px"><div><h3>Construire</h3><p>Un site rapide, parfait sur mobile, avec vos anciennes adresses redirigées.</p></div><b aria-hidden="true">04</b></li><li class="stp" style="top:156px"><div><h3>Accompagner</h3><p>Votre équipe est formée, et je reste disponible après la mise en ligne.</p></div><b aria-hidden="true">05</b></li></ol></div>
   </section>
 
-  <!-- COMPÉTENCES: pinned-chapters, three skills, one picture each -->
-  <section class="section" id="competences" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="competences-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <div class="section-head">
-          <h2 id="competences-h">Trois métiers, une seule vision. <span class="muted">Parce qu’un bon projet digital se joue autant dans la stratégie que dans le pixel et la ligne de code.</span></h2>
-        </div>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Web Project Manager · Collaborer pour mieux concevoir</h3>
-            <p>J’ai récemment obtenu le Diplôme fédéral de Web Project Manager, une formation exigeante qui m’a permis de renforcer ma vision stratégique, mes compétences en pilotage de projets digitaux, en coordination d’équipes et en marketing digital. Ce diplôme vient structurer et formaliser une pratique acquise sur le terrain, au contact de projets concrets et d’environnements exigeants.</p>
-            <p><span class="tools"><span class="pill">Pilotage</span><span class="pill">Coordination</span><span class="pill">Marketing digital</span><span class="pill">Double Diamond</span></span></p>
-            <figure class="mo-pc__visual"><img src="images/home/remaufens-double-diamond.webp" alt="Le Double Diamond appliqué au projet de la Commune de Remaufens" width="1200" height="1215" loading="lazy" style="object-fit: contain; background: #fff"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>UX UI Designer · Expériences digitales fluides</h3>
-            <p>Je suis aussi UX/UI Expert chez Scott Sports, où je conçois des interfaces utilisées dans le monde entier. Particulièrement sensible à la clarté, à l’ergonomie, au rythme éditorial et à la qualité de l’expérience utilisateur, je crée des designs intuitifs et efficaces en utilisant des librairies de composants modernes afin d’accélérer le développement de l’interface. Les outils comme Figma ou Framer sont mes alliés quotidiens pour créer des prototypes rapides.</p>
-            <p><span class="tools"><span class="pill"><img class="ic ic-tall" src="assets/icons/figma.svg" alt="" loading="lazy" width="11" height="16">Figma</span><span class="pill"><img class="ic ic-tall ic-ink" src="assets/icons/framer.svg" alt="" loading="lazy" width="11" height="16">Framer</span><span class="pill">Design systems</span><span class="pill">Prototypage</span></span></p>
-            <figure class="mo-pc__visual"><img src="images/home/scott-wireframes.webp" alt="Wireframes d’une fiche produit pour Scott Sports" width="1200" height="1570" loading="lazy" style="object-fit: contain; background: #fff"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Front End Developer · Aligner design et technique</h3>
-            <p>Transformer une intention graphique en une interface fidèle, claire et cohérente, c’est ce que je préfère dans le développement frontend. J’ai travaillé sur des projets React et Next.js, et mis en place une librairie de composants avec Tailwind, Shadcn et Storybook. En parallèle, je développe des sites avec WordPress. Les thèmes sur mesure que je conçois sont basés sur le framework Underscores.</p>
-            <p><span class="tools"><span class="pill"><img class="ic" src="assets/icons/react.svg" alt="" loading="lazy" width="18" height="16">React</span><span class="pill"><img class="ic" src="assets/icons/nextjs.svg" alt="" loading="lazy" width="16" height="16">Next.js</span><span class="pill"><img class="ic ic-land" src="assets/icons/tailwindcss.svg" alt="" loading="lazy" width="27" height="16">Tailwind</span><span class="pill"><img class="ic" src="assets/icons/storybook.svg" alt="" loading="lazy" width="13" height="16">Storybook</span><span class="pill"><img class="ic ic-ink" src="assets/icons/wordpress.svg" alt="" loading="lazy" width="16" height="16">WordPress</span></span></p>
-            <figure class="mo-pc__visual"><img src="images/home/scott-product-card.webp" alt="La product card de Scott Sports, développée en composants" width="1000" height="1371" loading="lazy" style="object-fit: contain; background: #fff"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
-    </div>
+  <section class="w" id="temoignages" style="padding-top:clamp(72px,10vw,150px)" aria-labelledby="av">
+    <div class="avh"><div><p class="lab">Témoignages</p><h2 id="av">5 sur 5 sur Google</h2></div><a href="https://g.page/r/CWHpwA7P8557EAI" target="_blank" rel="noopener">Voir tous les avis</a></div>
+    <div class="av"><figure><blockquote>« La Commune de Remaufens a collaboré avec Didier Grand pour l’élaboration de son nouveau site internet. Efficace, patient et à l’écoute, il a su créer un site moderne et nous accompagner dans cette réalisation. »</blockquote><figcaption><b>Aurélie</b>Secrétaire communale, Remaufens · avis Google</figcaption></figure><figure><blockquote>« Didier est à la fois efficace, minutieux et force de proposition. La communication a toujours été régulière et fluide, et les délais ont été scrupuleusement respectés. »</blockquote><figcaption><b>Mégane</b>Responsable communication, JCIS Veveyse · avis Google</figcaption></figure><figure><blockquote>« Un site internet pour ma société d’une très grande qualité, avec de très bons conseils. »</blockquote><figcaption><b>Manuel</b>Expert en diagnostic amiante et polluants · avis Google</figcaption></figure></div>
   </section>
 
-  <!-- MÉTHODE: five steps as rows beside Didier at work -->
-  <section class="section" id="methode" aria-labelledby="methode-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="methode-h">Ma méthode, du besoin à la mise en ligne</h2>
-        </div>
-        <ol class="rows">
-          <li><span class="rows__name">Comprendre</span><p>Entretiens, analyse de l’existant et recherche utilisateur.</p><span class="rows__value">01</span></li>
-          <li><span class="rows__name">Structurer</span><p>Architecture de l’information et parcours clés.</p><span class="rows__value">02</span></li>
-          <li><span class="rows__name">Prototyper</span><p>Wireframes et maquettes testées dans Figma ou Framer.</p><span class="rows__value">03</span></li>
-          <li><span class="rows__name">Construire</span><p>Design system et développement front-end ou WordPress.</p><span class="rows__value">04</span></li>
-          <li><span class="rows__name">Accompagner</span><p>Mise en ligne, formation et suivi après le lancement.</p><span class="rows__value">05</span></li>
-        </ol>
-      </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">
-        <img class="frame__img" src="images/didier-grand-contact.jpg" width="1600" height="915" alt="Didier Grand au travail sur son ordinateur portable, à son bureau" loading="lazy" style="object-position: 30% 50%" data-source="client" data-subject="Didier Grand at work">
-      </div>
-    </div>
-  </section>
-
-  <!-- RÉALISATIONS: the dark band: the case list beside its picture -->
-  <section class="section ground-inverse" id="realisations" aria-labelledby="realisations-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="realisations-h">Des projets concrets, des résultats visibles.</h2>
-        </div>
-        <div class="grid grid--top fill" data-peek>
-          <ul class="rows span-5">
-            <li data-peek-to="vitrine"><a href="site-vitrine"><span class="rows__name">Un site pro pour les PME et associations</span></a><p>Nouveau · Sites vitrines. Hôtel, étude d’avocats, garage, menuiserie, fanfare, giron des musiques… Sans frais de départ, en ligne en 2 semaines, aide à la saisie et mises à jour incluses.</p><span class="rows__value">CHF 100.– / mois</span></li>
-            <li data-peek-to="jcis"><a href="site-web-jcis-forum-2026"><span class="rows__name">JCIS Forum 2026</span></a><p>Design UI · WordPress. Un univers graphique inspiré du cinéma, conçu et mis en ligne en à peine deux mois pour un événement national.</p><span class="rows__value">2 mois</span></li>
-            <li data-peek-to="remaufens"><a href="remaufens"><span class="rows__name">Commune de Remaufens</span></a><p>Project management · UX · WordPress. Refonte complète du site officiel&nbsp;: des parcours simplifiés pour les habitants et une administration autonome.</p><span class="rows__value">Refonte</span></li>
-          </ul>
-          <div class="frame frame--photo frame--fill span-6 start-7">
-            <div class="wall" data-peek-for="vitrine">
-              <img src="images/vitrine/hotel-lemanoir.webp" alt="Site vitrine de l’Hôtel Le Manoir" width="1200" height="750">
-              <img src="images/vitrine/vuichardsa.webp" alt="Site vitrine de J. Vuichard SA" width="1200" height="750">
-              <img src="images/vitrine/garage-girard.webp" alt="Site vitrine du Garage Girard" width="1200" height="750">
-              <img src="images/vitrine/fanfare-semsales.webp" alt="Site vitrine de la fanfare de Semsales" width="1200" height="750">
-              <img src="images/vitrine/demierremecanique.webp" alt="Site vitrine de Demierre Mécanique" width="1200" height="750">
-              <img src="images/vitrine/desalpe-semsales.webp" alt="Site vitrine de la Désalpe de Semsales" width="1200" height="750">
-              <img src="images/vitrine/etude-mooser.webp" alt="Site de l’Étude Mooser, avocats et notaire à Bulle" width="1200" height="750">
-              <img src="images/vitrine/edelparc26.webp" alt="Site d’EDEL’PARC 26, Giron des musiques de la Veveyse" width="1200" height="750">
-            </div>
-            <img class="frame__img" data-peek-for="jcis" src="images/home/jcis-mockup.webp" alt="Design et dev du site internet JCIS Forum 2026" width="1000" height="1000" hidden style="background:#fff;object-fit:contain">
-            <img class="frame__img" data-peek-for="remaufens" src="images/home/remaufens-mockup.webp" alt="Refonte complète du site internet de la commune de Remaufens" width="1000" height="1000" hidden style="background:#fff;object-fit:contain">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ENGAGEMENT: two screens: the four values, then each quote under the project it speaks of -->
-  <section class="section ground-surface" id="engagement" aria-labelledby="engagement-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="engagement-h">Ce que disent mes clients</h2>
-      </div>
-        <div class="gavis__head gavis__head--top">
-          <p class="gavis__title"><span class="gavis__stars" aria-hidden="true">★★★★★</span> <b>5 sur 5</b> sur Google</p>
-          <a class="link" href="https://g.page/r/CWHpwA7P8557EAI" target="_blank" rel="noopener">Voir tous les avis sur Google</a>
-        </div>
-      <div class="grid grid--top avis">
-        <figure class="card avis__card span-6">
-          <span class="avis__mark" aria-hidden="true">“</span>
-          <blockquote>J’ai beaucoup apprécié travailler avec Digitalgarage. Didier est à la fois efficace, minutieux et force de proposition. La communication a toujours été régulière et fluide, et les délais ont été scrupuleusement respectés.</blockquote>
-          <figcaption class="avis__who"><img src="images/logos/jcis-forum-2026.png" alt="JCIS Forum 2026" width="327" height="120" loading="lazy"><span><b>Mégane</b><br>Responsable communication, JCIS Veveyse · avis Google</span></figcaption>
-        </figure>
-        <figure class="card avis__card span-6 start-7">
-          <span class="avis__mark" aria-hidden="true">“</span>
-          <blockquote>La Commune de Remaufens a collaboré avec Didier Grand pour l’élaboration de son nouveau site internet. Efficace, patient et à l’écoute, il a su créer un site moderne et nous accompagner dans cette réalisation.</blockquote>
-          <figcaption class="avis__who"><img src="images/logos/remaufens.png" alt="Commune de Remaufens" width="338" height="120" loading="lazy"><span><b>Aurélie</b><br>Secrétaire communale, Commune de Remaufens · avis Google</span></figcaption>
-        </figure>
-      </div>
-      <div class="gavis">
-        <div class="grid grid--top">
-          <figure class="card gavis__card span-3">
-            <span class="gavis__stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
-            <blockquote>Monsieur Grand fait preuve d’une grande disponibilité et d’un professionnalisme exemplaire. Après plusieurs années de collaboration, la Commune de Saint-Martin FR est pleinement satisfaite de la qualité de ses prestations.</blockquote>
-            <figcaption><b>Sylvie</b><br>Commune de Saint-Martin · avis Google</figcaption>
-          </figure>
-          <figure class="card gavis__card span-3">
-            <span class="gavis__stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
-            <blockquote>Très grande disponibilité, traitement des demandes de qualité et rapide. Propose des solutions et est à l’écoute de nos besoins. Je ne peux que recommander Monsieur Grand.</blockquote>
-            <figcaption><b>Bettina</b><br>Commune d’Attalens · avis Google</figcaption>
-          </figure>
-          <figure class="card gavis__card span-3">
-            <span class="gavis__stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
-            <blockquote>Travail rapide, ciblé et Didier était à notre écoute afin de répondre au mieux à nos attentes.</blockquote>
-            <figcaption><b>Marc</b><br>Giron des musiques 2026, Semsales · avis Google</figcaption>
-          </figure>
-          <figure class="card gavis__card span-3">
-            <span class="gavis__stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
-            <blockquote>Un site internet pour ma société d’une très grande qualité, avec de très bons conseils. Je ne peux que recommander Didier Grand pour votre futur site internet.</blockquote>
-            <figcaption><b>Manuel</b><br>Expert en diagnostic amiante et polluants du bâtiment · avis Google</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <section class="sec w" aria-labelledby="end"><div class="end" style="border:0"><div><p class="lab">Contact</p><h2 id="end">Parlons de votre site</h2><p><a href="mailto:dg@digitalgarage.ch">dg@digitalgarage.ch</a><a href="tel:+41786535890">078 653 58 90</a></p></div><a class="tile" href="contact"><svg class="arr" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h30v30M40 8 8 40" fill="none" stroke="currentColor" stroke-width="7"/></svg>Me contacter</a></div></section>
 </main>
-
-<footer class="footer closing" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Contactez-moi pour commencer une nouvelle aventure créative.</h2>
-        <p>Discutons de votre projet&nbsp;: <a class="link" href="mailto:dg@digitalgarage.ch">dg@digitalgarage.ch</a> · <a class="link" href="tel:+41786535890">078 653 58 90</a></p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="contact">Me contacter<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="./"><svg viewBox="0 0 45 45" aria-hidden="true"><circle cx="22.5" cy="22.5" r="22.5" fill="#fff"/><path d="M8.842 35.587c0 .8.65 1.45 1.45 1.45h13.069L8.842 22.518Z" fill="#111727"/><path d="M23.361 7.998H10.292c-.8 0-1.45.65-1.45 1.45v13.07h13.069c.8 0 1.45.65 1.45 1.45v13.069c8.016 0 14.52-6.504 14.52-14.52 0-8.015-6.504-14.519-14.52-14.519" fill="#111727"/></svg>Didier Grand</a>
-          <p>Sites internet pour les PME, indépendants et associations de Suisse romande.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Navigation</h3><ul><li><a href="./">Accueil</a></li><li><a href="./#competences">Compétences</a></li><li><a href="./#realisations">Réalisations</a></li><li><a href="contact">Contact</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Réalisations</h3><ul><li><a href="projet-scott-product-card">Product card - UX/UI Design</a></li><li><a href="site-web-jcis-forum-2026">JCIS Forum 2026</a></li><li><a href="remaufens">Commune de Remaufens</a></li><li><a href="conception-site-web-chatel-st-denis-veveyse">Création de site internet à Châtel-St-Denis et en Veveyse</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Offre</h3><ul><li><a href="./#offres">Les 3 offres</a></li><li><a href="site-sur-mesure">Site sur mesure dès CHF 9’600.–</a></li><li><a href="site-vitrine">Site vitrine dès CHF 100.– / mois</a></li><li><a href="refonte">Refonte de site dès CHF 3’600.–</a></li><li><a href="communes">Site pour communes</a></li><li><a href="https://www.linkedin.com/in/didiergrand/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/digitalgarage.ch" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/digitalgarage.ch/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>© Digitalgarage – Didier Grand</span>
-        <a href="confidentialite">Protection des données</a>
-        <a href="conditions-generales">Conditions générales</a>
-        <a href="#cookies" id="cookies">Cookies</a>
-        <span>Le Jordil, 1609 St-Martin (FR) · Veveyse · Suisse romande</span>
-        <span>Les noms de produits et logos sont des marques de leurs propriétaires</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // Bandeau de logos : le bouton met le défilement en pause ou le relance
-  document.querySelectorAll('[data-logos]').forEach(function (box) {
-    var b = box.querySelector('.clogos__pause');
-    b.addEventListener('click', function () {
-      var on = box.classList.toggle('is-paused');
-      b.setAttribute('aria-pressed', on); b.textContent = on ? 'Lecture' : 'Pause';
-    });
-  });
-</script>
-<script src="js/site.js?v=1" defer></script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script src="js/site-motion.js?v=1" defer></script>
+<footer class="w"><span>© Digitalgarage – Didier Grand</span><span>1609 St-Martin (FR)</span><a href="conception-site-web-chatel-st-denis-veveyse">Sites web à Châtel-St-Denis</a><a href="confidentialite">Protection des données</a><a href="conditions-generales">Conditions générales</a></footer>
+<script src="js/sombre.js?v=1"></script>
 </body>
 </html>

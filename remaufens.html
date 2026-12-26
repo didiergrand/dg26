@@ -1,159 +1,73 @@
 <!doctype html>
-<html lang="fr" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commune de Remaufens – Refonte du site officiel – Didier Grand</title>
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Refonte du site officiel de la Commune de Remaufens : project management, UX/UI design et thème WordPress sur mesure pour une administration autonome.">
-  <link rel="canonical" href="https://www.digitalgarage.ch/remaufens">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site internet de la Commune de Remaufens | Digitalgarage</title>
+<meta name="description" content="Comment le site de la Commune de Remaufens a été refait pour les habitants, et pourquoi l’administration le tient aujourd’hui à jour elle-même.">
+<link rel="canonical" href="https://www.digitalgarage.ch/remaufens">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Digitalgarage">
+<meta property="og:title" content="Site internet de la Commune de Remaufens">
+<meta property="og:description" content="Comment le site de la Commune de Remaufens a été refait pour les habitants, et pourquoi l’administration le tient aujourd’hui à jour elle-même.">
+<meta property="og:image" content="https://www.digitalgarage.ch/images/og-image.png">
 <meta property="og:url" content="https://www.digitalgarage.ch/remaufens">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://www.digitalgarage.ch/images/og-image.png">
-  <link rel="icon" href="images/favicon.png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/figtree.css">
-  <link rel="stylesheet" href="css/theme.css?v=4">
-  <link rel="stylesheet" href="css/site-motion.css?v=1">
-  <script>document.documentElement.classList.add('hm-enter');setTimeout(()=>document.documentElement.classList.add('hm-enter-done'),700)</script>
-  <script src="js/consent.js?v=3" defer></script>
+<link rel="stylesheet" href="css/sombre.css?v=22">
+<!-- Pixel Meta (vide = désactivé). Chargé par js/consent.js, sauf si le visiteur a refusé. -->
+<script>window.META_PIXEL_ID = "29340630575566348";</script>
+<script src="js/consent.js?v=3" defer></script>
 </head>
-<body class="page">
-
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="./" aria-label="Accueil Digitalgarage">
-      <svg viewBox="0 0 45 45" aria-hidden="true"><circle cx="22.5" cy="22.5" r="22.5" fill="#fff"/><path d="M8.842 35.587c0 .8.65 1.45 1.45 1.45h13.069L8.842 22.518Z" fill="#111727"/><path d="M23.361 7.998H10.292c-.8 0-1.45.65-1.45 1.45v13.07h13.069c.8 0 1.45.65 1.45 1.45v13.069c8.016 0 14.52-6.504 14.52-14.52 0-8.015-6.504-14.519-14.52-14.519" fill="#111727"/></svg><span class="nav__name">Didier Grand</span></a>
-    <nav class="nav__links" aria-label="Navigation principale">
-      <div class="nav__item"><a class="nav__link" href="site-vitrine">Site vitrine</a></div>
-      <div class="nav__item"><a class="nav__link" href="./#competences">Compétences</a></div>
-      <div class="nav__item"><a class="nav__link" href="./#realisations">Réalisations</a></div>
-      <div class="nav__item"><a class="nav__link" href="./#engagement">Avis</a></div>
-      <div class="nav__item"><a class="nav__link" href="diagnostic-express">Diagnostic gratuit</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="contact">Me contacter</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="w">
+  <a class="logo" href="./" aria-label="Digitalgarage, accueil"><svg viewBox="8 7 31 31" aria-hidden="true"><path fill="currentColor" d="M8.842 35.587c0 .8.65 1.45 1.45 1.45h13.069L8.842 22.518Z"/><path fill="currentColor" d="M23.361 7.998H10.292c-.8 0-1.45.65-1.45 1.45v13.07h13.069c.8 0 1.45.65 1.45 1.45v13.069c8.016 0 14.52-6.504 14.52-14.52 0-8.015-6.504-14.519-14.52-14.519"/></svg><span>Digitalgarage</span></a>
+  <nav aria-label="Navigation principale"><a href="./">Accueil</a><a href="./#offres">Offres</a><a href="realisations">Réalisations</a><a href="./#temoignages">Témoignages</a><a href="contact">Contact</a></nav>
+  <a class="btn" href="communes#projet">Fixons un rendez-vous</a>
+  <details class="mm"><summary>Menu</summary><div><a href="./">Accueil</a><a href="./#offres">Offres</a><a href="realisations">Réalisations</a><a href="./#temoignages">Témoignages</a><a href="contact">Contact</a></div></details>
 </header>
-
-<main id="top" class="container">
-
-  <header class="page-head">
-    <h1 class="display">Commune de Remaufens</h1>
-    <h2 class="subtitle">Refonte du site officiel</h2>
-    <p><a href="https://remaufens.ch" target="_blank" rel="noopener">remaufens.ch</a></p>
-  </header>
-
-  <article class="article">
-    <figure class="figure rounded" style="margin-top:0">
-      <img src="images/remaufens-hero.jpg" alt="Vue aérienne du village de Remaufens et de son église" width="1200" height="600">
-    </figure>
-
-    <h3 class="eyebrow">Présentation</h3>
-    <p>Après avoir conçu les sites des communes voisines de St-Martin, Semsales, Attalens, Granges et Bossonnens, j’ai été mandaté pour piloter la refonte complète du site de Remaufens.</p>
-    <p>Pour la Commune de Remaufens, l’objectif principal était de moderniser leur présence en ligne tout en facilitant l’accès à l’information pour les citoyennes et citoyens. Ce mandat a inclus l’accompagnement de l’administration dans la structuration des contenus, la mise en place d’un back-office simple d’utilisation et la création d’un site clair, accessible et adapté aux besoins du service communal.</p>
-
-    <h2 class="title">Problème à résoudre</h2>
-    <p>L’ancien site ne reflétait plus l’image de la commune, était difficile à maintenir et ne répondait pas pleinement aux attentes des différents publics (habitants, associations, visiteurs). L’architecture de l’information était peu claire et la mise à jour du contenu dépendait trop d’interventions externes.</p>
-
-    <h2 class="title">Objectifs principaux</h2>
-    <ul>
-      <li><strong>UX/UI Design&nbsp;:</strong> Concevoir une interface claire, conviviale et accessible à tous les citoyens.</li>
-      <li><strong>Autonomie du client&nbsp;:</strong> Permettre à la commune de gérer son contenu en interne via un CMS adapté.</li>
-      <li><strong>Organisation de l’information&nbsp;:</strong> Structurer les contenus pour que chaque usager trouve rapidement ce dont il a besoin.</li>
-    </ul>
-
-    <h2 class="title">Mon rôle</h2>
-    <p>En tant que UX/UI Designer et Web Project Manager, j’ai pris en charge&nbsp;:</p>
-    <ul>
-      <li><strong>Project management&nbsp;:</strong> cadrage avec les autorités communales, définition des priorités, planification et suivi jusqu’à la mise en ligne.</li>
-      <li><strong>UX/UI Design&nbsp;:</strong> architecture de l’information, conception des parcours principaux, maquettes et design de l’interface en respectant les besoins des habitants et les standards d’accessibilité.</li>
-      <li><strong>Front-end Development&nbsp;:</strong> réalisation d’un thème WordPress personnalisé, performant et évolutif, adapté aux spécificités de la commune.</li>
-    </ul>
-
-    <h2 class="title">Méthode&nbsp;: le Double Diamond adapté au projet</h2>
-    <p>Pour structurer le projet, j’ai adapté le modèle du Double Diamond à la refonte de ce site&nbsp;: Découvrir, Définir, Développer et Délivrer.</p>
-    <ul>
-      <li><strong>Découvrir&nbsp;:</strong> entretiens avec l’administration, analyse de l’existant, recensement des besoins des habitants et des futurs contributeurs au contenu.</li>
-      <li><strong>Définir&nbsp;:</strong> priorisation des contenus, création de l’architecture de l’information, définition des parcours clés (habitants, associations, visiteurs).</li>
-      <li><strong>Développer&nbsp;:</strong> wireframes, maquettes UI, intégration front-end et mise en place du thème WordPress sur mesure.</li>
-      <li><strong>Délivrer&nbsp;:</strong> recette, mise en ligne, formation de l’équipe communale au CMS et phase de feedback post-lancement.</li>
-    </ul>
-
-    <figure class="figure full">
-      <img src="images/remaufens-double-diamond.png" alt="Le Double Diamond appliqué à la refonte du site de Remaufens" loading="lazy">
-    </figure>
-
-    <h2 class="title">Résultats</h2>
-    <ul>
-      <li>Un site moderne, cohérent et responsive, en phase avec l’image actuelle de la commune.</li>
-      <li>Une expérience utilisateur fluide, grâce à une architecture claire et une navigation centrée sur les usages réels (démarches, informations pratiques, actualités).</li>
-      <li>Une autonomie complète pour l’administration, qui gère désormais le contenu sans intermédiaire.</li>
-      <li>Une base technique solide et évolutive, conforme aux bonnes pratiques du web.</li>
-    </ul>
-
-    <figure class="figure full">
-      <a href="https://remaufens.ch" target="_blank" rel="noopener"><img src="images/remaufens-site.webp" alt="Site internet de la commune de Remaufens, en Veveyse, dans le canton de Fribourg" loading="lazy" width="1600" height="1098"></a>
-    </figure>
-
-    <h2 class="title">Votre commune a un projet&nbsp;?</h2>
-    <p>Six communes de la Veveyse m’ont déjà confié leur site. Je vous explique comment je travaille avec une administration communale, du premier rendez-vous à la mise en ligne.</p>
-    <p><a class="link" href="communes">Découvrir l’offre pour les communes</a></p>
-  </article>
-
-  <section class="quote">
-    <blockquote>"La Commune de Remaufens a collaboré avec Didier Grand pour l'élaboration de son nouveau site internet. Efficace, patient et à l'écoute, il a su créer un site moderne et nous accompagner dans cette réalisation. Nous le recommandons vivement."</blockquote>
-    <cite>Aurélie, Secrétaire communale, Commune de Remaufens · avis Google</cite>
+<main id="main">
+  <section class="hero hero--p hero--c w">
+    <h1>Commune de <br>Remaufens</h1>
+    <div class="hero__b"><p>Un nouveau site, clair pour les habitants, que l’administration tient à jour elle-même.</p><p>Site communal · Veveyse</p></div>
+    <div class="hero__r"><div class="pic pic--m"><img src="images/remaufens-mockup.png" alt="Le site de la Commune de Remaufens sur ordinateur et sur téléphone" width="1024" height="1024"></div><a class="tile" href="communes#projet"><svg class="arr" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h30v30M40 8 8 40" fill="none" stroke="currentColor" stroke-width="7"/></svg><span>Fixons un <span class="nb">rendez-vous</span></span></a></div>
   </section>
 
-  <nav class="back">
-    <a href="./" aria-label="Retour à l'accueil">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-    </a>
-  </nav>
+  <section class="w" aria-label="Le projet en bref"><dl class="facts"><div><dt>Client</dt><dd>Commune de Remaufens, Fribourg</dd></div><div><dt>Mon rôle</dt><dd>Gestion de projet, design et réalisation</dd></div><div><dt>Outil</dt><dd>WordPress, avec un design créé pour la commune</dd></div><div><dt>Le site</dt><dd><a href="https://remaufens.ch" target="_blank" rel="noopener">remaufens.ch</a></dd></div></dl></section>
 
+  <section class="sec w" aria-labelledby="dem">
+    <div class="two"><div class="two__l"><p class="lab">La demande</p><h2 id="dem">Moderniser le site, et le rendre à l’administration</h2></div>
+    <div class="txt-l"><p>L’ancien site ne reflétait plus l’image de la commune. On y trouvait difficilement les informations, et chaque mise à jour dépendait de quelqu’un d’externe.</p><p>Après les sites de St-Martin, Semsales, Attalens, Granges et Bossonnens, Remaufens m’a confié la refonte complète du sien.</p></div></div>
+  </section>
+
+  <section class="sec w pale" aria-labelledby="rep">
+    <div class="hd"><p class="lab">Les réponses</p><h2 id="rep">Partir des vrais problèmes</h2><p class="intro">Avant de dessiner, j’ai écouté l’administration. Voici ce qui en est ressorti, et ce qui a changé.</p></div>
+    <div class="pairs"><p class="pairs__h" aria-hidden="true"><span>Avant</span><span>Aujourd’hui</span></p><div><p>Le secrétariat ne pouvait rien publier lui-même</p><p>L’équipe est formée et publie sans intermédiaire, avec une documentation pour l’aider.</p></div><div><p>Le site s’affichait mal sur mobile</p><p>Les pages sont dessinées pour le téléphone comme pour l’ordinateur.</p></div><div><p>Il fallait créer une image pour montrer un document</p><p>Les avis du pilier public s’affichent en aperçu, directement depuis le PDF.</p></div><div><p>Les informations importantes passaient inaperçues</p><p>Un message peut s’afficher à l’ouverture du site.</p></div><div><p>Le site était triste et les photos trop anciennes</p><p>Le nouveau design reprend les couleurs de la commune, avec de nouvelles photos du village.</p></div></div>
+  </section>
+
+  <section class="sec w" aria-labelledby="site">
+    <div class="hd"><p class="lab">Le résultat</p><h2 id="site">L’essentiel dès la page d’accueil</h2><p class="intro">Horaires, adresse, pilier public et liens rapides : on trouve vite ce qu’on cherche.</p></div>
+    <a class="big" href="https://remaufens.ch" target="_blank" rel="noopener"><img src="images/remaufens-site.webp" alt="Page d’accueil du site de la Commune de Remaufens : horaires, adresse et pilier public" width="1600" height="1098" loading="lazy"></a>
+    <figure class="qt"><blockquote>« La Commune de Remaufens a collaboré avec Didier Grand pour l’élaboration de son nouveau site internet. Efficace, patient et à l’écoute, il a su créer un site moderne et nous accompagner dans cette réalisation. Nous le recommandons vivement. »</blockquote><figcaption><b>Aurélie</b>Secrétaire communale, Commune de Remaufens · avis Google</figcaption></figure>
+  </section>
+
+  <section class="sec w pale" aria-labelledby="met">
+    <div class="met"><div class="met__l"><p class="lab">Déroulement</p><h2 id="met">Quatre étapes, toujours avec la commune</h2><p>Les priorités ont été définies avec les autorités communales, puis suivies jusqu’à la mise en ligne.</p></div>
+    <ol><li class="stp" style="top:100px"><div><h3>Écouter</h3><p>Entretiens avec l’administration, analyse de l’ancien site et des besoins des habitants.</p></div><b aria-hidden="true">01</b></li><li class="stp" style="top:114px"><div><h3>Organiser</h3><p>Tri des contenus et nouveaux menus, pour les habitants, les sociétés locales et les visiteurs.</p></div><b aria-hidden="true">02</b></li><li class="stp" style="top:128px"><div><h3>Dessiner</h3><p>Esquisses, puis maquettes sur mobile et sur ordinateur, validées avec la commune.</p></div><b aria-hidden="true">03</b></li><li class="stp" style="top:142px"><div><h3>Mettre en ligne</h3><p>Réalisation, contenus, tests, puis formation de l’équipe communale.</p></div><b aria-hidden="true">04</b></li></ol></div>
+  </section>
+
+  <section class="sec w" aria-labelledby="end">
+    <div class="end" style="border:0"><div><p class="lab">Et chez vous ?</p><h2 id="end">Votre commune a un projet ?</h2><p><a href="mailto:dg@digitalgarage.ch">dg@digitalgarage.ch</a><a href="tel:+41786535890">078 653 58 90</a></p></div><a class="tile" href="communes#projet"><svg class="arr" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h30v30M40 8 8 40" fill="none" stroke="currentColor" stroke-width="7"/></svg><span>Fixons un <span class="nb">rendez-vous</span></span></a></div>
+    <div class="after after--l"><p><b>Pour les communes</b> Le déroulement, le budget et les questions du conseil. <a href="communes">Voir la page communes</a></p><p><b>Projet suivant</b> Le site du JCIS Forum 2026, en ligne en deux mois. <a href="site-web-jcis-forum-2026">Voir le projet</a> · <a href="realisations">Toutes les réalisations</a></p></div>
+  </section>
 </main>
-
-<footer class="footer closing" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Contactez-moi pour commencer une nouvelle aventure créative.</h2>
-        <p>Discutons de votre projet&nbsp;: <a class="link" href="mailto:dg@digitalgarage.ch">dg@digitalgarage.ch</a> · <a class="link" href="tel:+41786535890">078 653 58 90</a></p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="contact">Me contacter<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="./"><svg viewBox="0 0 45 45" aria-hidden="true"><circle cx="22.5" cy="22.5" r="22.5" fill="#fff"/><path d="M8.842 35.587c0 .8.65 1.45 1.45 1.45h13.069L8.842 22.518Z" fill="#111727"/><path d="M23.361 7.998H10.292c-.8 0-1.45.65-1.45 1.45v13.07h13.069c.8 0 1.45.65 1.45 1.45v13.069c8.016 0 14.52-6.504 14.52-14.52 0-8.015-6.504-14.519-14.52-14.519" fill="#111727"/></svg>Didier Grand</a>
-          <p>Sites internet pour les PME, indépendants et associations de Suisse romande.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Navigation</h3><ul><li><a href="./">Accueil</a></li><li><a href="./#competences">Compétences</a></li><li><a href="./#realisations">Réalisations</a></li><li><a href="contact">Contact</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Réalisations</h3><ul><li><a href="projet-scott-product-card">Product card - UX/UI Design</a></li><li><a href="site-web-jcis-forum-2026">JCIS Forum 2026</a></li><li><a href="remaufens">Commune de Remaufens</a></li><li><a href="conception-site-web-chatel-st-denis-veveyse">Création de site internet à Châtel-St-Denis et en Veveyse</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Offre</h3><ul><li><a href="site-sur-mesure">Site sur mesure dès CHF 9’600.–</a></li><li><a href="site-vitrine">Site vitrine dès CHF 100.– / mois</a></li><li><a href="refonte">Refonte de site dès CHF 3’600.–</a></li><li><a href="communes">Site pour communes</a></li><li><a href="https://www.linkedin.com/in/didiergrand/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/digitalgarage.ch" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/digitalgarage.ch/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>© Digitalgarage – Didier Grand</span>
-        <a href="confidentialite">Protection des données</a>
-        <a href="conditions-generales">Conditions générales</a>
-        <a href="#cookies" id="cookies">Cookies</a>
-        <span>Le Jordil, 1609 St-Martin (FR) · Veveyse · Suisse romande</span>
-        <span>Les noms de produits et logos sont des marques de leurs propriétaires</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script src="js/site.js?v=1" defer></script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script src="js/site-motion.js?v=1" defer></script>
+<footer class="w"><span>© Digitalgarage – Didier Grand</span><span>1609 St-Martin (FR)</span><a href="conception-site-web-chatel-st-denis-veveyse">Sites web à Châtel-St-Denis</a><a href="confidentialite">Protection des données</a><a href="conditions-generales">Conditions générales</a></footer>
+<script src="js/sombre.js?v=1"></script>
 </body>
 </html>
