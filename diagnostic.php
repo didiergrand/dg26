@@ -124,8 +124,8 @@ if ($type === "projet") {
   $sujet = "Site essentiel : " . $nom;
   $corps = "Nouvelle demande de rendez-vous pour un Site essentiel\n\n";
 } elseif ($type === "express") {
-  $sujet = "Analyse gratuite : " . $site;
-  $corps = "Nouvelle demande d’analyse gratuite\n\n"
+  $sujet = "Demande d’analyse : " . $nom; // ni « gratuit » ni adresse web dans l'objet : risque d'indésirables
+  $corps = "Nouvelle demande d’analyse de site\n\n"
          . "Site actuel : " . $site . "\n";
 } else {
   $sujet = "Diagnostic gratuit : " . $site;

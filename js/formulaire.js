@@ -31,6 +31,9 @@
     if (form.email && !form.email.checkValidity()) { msg.textContent = "Merci d’indiquer un e-mail valable : c’est là que je vous envoie l’analyse."; form.email.setAttribute("aria-invalid", "true"); form.email.focus(); return; }
     btn.disabled = true; txt.textContent = "Envoi…";
     try {
+      // Formulaire rempli très vite (remplissage automatique) : on attend, sinon le serveur le prend pour un robot
+      const reste = 3200 - (Date.now() - debut);
+      if (reste > 0) await new Promise(ok => setTimeout(ok, reste));
       const body = new FormData(form);
       body.append("duree", Date.now() - debut);
       const r = await fetch(form.getAttribute("action"), { method: "POST", body, headers: { Accept: "application/json" } });
