@@ -58,9 +58,9 @@ foreach (["HTTP_ORIGIN", "HTTP_REFERER"] as $h) {
 }
 
 // 2. Robots : champ piège rempli, ou formulaire envoyé trop vite (ou sans passer par la page).
-//    On répond « merci » sans rien envoyer, pour ne pas leur donner d'indice.
-if (!empty($_POST["societe_web"])) reponse(true, "Merci.", $json);
-if ((int) ($_POST["duree"] ?? 0) < DELAI_MIN_MS) reponse(true, "Merci.", $json);
+//    On ne répond jamais « merci » si rien n'est envoyé : un vrai visiteur peut être pris pour un robot.
+//    Le nom du champ piège doit rester neutre : « societe_web » était rempli par le remplissage automatique de Chrome.
+if (!empty($_POST["controle_b"]) || (int) ($_POST["duree"] ?? 0) < DELAI_MIN_MS) reponse(false, "Votre message n’a pas pu être envoyé. " . $secours, $json);
 
 $propre = function ($k, $max) {
   $v = isset($_POST[$k]) ? trim((string) $_POST[$k]) : "";
