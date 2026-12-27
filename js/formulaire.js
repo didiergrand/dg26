@@ -28,7 +28,7 @@
     form.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid"));
     const empty = [...form.querySelectorAll("[required]")].find(i => !i.value.trim());
     if (empty) { msg.textContent = "Merci de remplir ce champ : " + empty.parentElement.firstChild.textContent.trim().toLowerCase() + "."; empty.setAttribute("aria-invalid", "true"); empty.focus(); return; }
-    if (form.email && !form.email.checkValidity()) { msg.textContent = "Merci d’indiquer un e-mail valable : c’est là que je vous envoie le diagnostic."; form.email.setAttribute("aria-invalid", "true"); form.email.focus(); return; }
+    if (form.email && !form.email.checkValidity()) { msg.textContent = "Merci d’indiquer un e-mail valable : c’est là que je vous envoie l’analyse."; form.email.setAttribute("aria-invalid", "true"); form.email.focus(); return; }
     btn.disabled = true; txt.textContent = "Envoi…";
     try {
       const body = new FormData(form);

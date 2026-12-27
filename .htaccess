@@ -5,6 +5,7 @@ RewriteRule ^(.*)$ https://www.digitalgarage.ch/$1 [R=301,L]
 
 # Anciennes adresses -> nouvelles (301)
 RewriteRule ^site-vitrine(\.html)?/?$ /site-essentiel [R=301,L]
+RewriteRule ^diagnostic-express(\.html)?/?$ /analyse-gratuite [R=301,L]
 RewriteRule ^projet-scott-product-card(\.html)?/?$ / [R=301,L]
 
 # Adresses sans .html : /site-vitrine -> site-vitrine.html

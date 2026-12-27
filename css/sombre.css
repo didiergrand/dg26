@@ -147,7 +147,7 @@ nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
 @media(max-width:360px){.lt,.dg__f{min-width:0;padding-inline:20px}.cost{font-size:42px;white-space:normal}}
 
 /* Bandeau cookies (js/consent.js) */
-.cookie-banner{position:fixed;left:20px;bottom:20px;z-index:60;max-width:400px;background:#f5f7fd;color:var(--navy);border-radius:var(--r);padding:22px;font-size:16px;line-height:1.45;box-shadow:0 12px 40px rgba(0,0,0,.45)}.cookie-banner[hidden]{display:none}.cookie-banner p{margin:0 0 16px}.cookie-banner a{color:inherit}
+.cookie-banner{position:fixed;right:20px;bottom:20px;z-index:60;max-width:400px;background:#f5f7fd;color:var(--navy);border-radius:var(--r);padding:22px;font-size:16px;line-height:1.45;box-shadow:0 12px 40px rgba(0,0,0,.45)}.cookie-banner[hidden]{display:none}.cookie-banner p{margin:0 0 16px}.cookie-banner a{color:inherit}
 .cb-actions{display:flex;gap:8px}.cb-actions button{flex:1;min-height:46px;font:500 16px/1 inherit;font-family:inherit;border-radius:8px;border:1px solid var(--navy);background:none;color:var(--navy);cursor:pointer}.cb-actions .cb-yes{background:var(--blue);border-color:var(--blue);color:#fff}
 @media(max-width:760px){.cookie-banner{left:12px;right:12px;bottom:12px;max-width:none;padding:18px}}
 /* Page Châtel-St-Denis : titre long, choix d'offres sur fond clair */
@@ -159,3 +159,7 @@ nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
 .cas{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}.cas a{display:block;text-decoration:none}.cas .shot,.cas li:nth-child(4n) .shot{background:var(--blue)}.cas li:nth-child(4n+2) .shot{background:#ff1888}.cas li:nth-child(4n+3) .shot{background:#b9c6ef}.cas a:hover img{transform:translateY(-8px)}.cas h3{font-weight:400;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.03em;line-height:1.15;margin-top:24px}.cas p{color:var(--mut);margin-top:10px;max-width:34em}.go{display:block;margin-top:16px;text-decoration:underline;text-underline-offset:4px}
 .gal{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 16px}.gal .shot{padding:8% 8% 0;margin-bottom:14px}.gal .shot img{border-radius:5px 5px 0 0}.gal li:nth-child(5n+1) .shot,.gal li:nth-child(5n+4) .shot{background:#2b3357}.gal li:nth-child(5n+2) .shot{background:#b9c6ef}.gal li:nth-child(5n+3) .shot{background:var(--blue)}.gal b{display:block;font-weight:500;line-height:1.25}.gal b+span{color:var(--mut);font-size:15px}.all{margin-top:36px}
 @media(max-width:1000px){.gal{grid-template-columns:1fr 1fr}}@media(max-width:760px){.cas{grid-template-columns:1fr;gap:44px}}
+/* Bandeau cookies : à droite, bas et large, pour laisser le bloc bleu de l'accueil visible */
+@media(min-width:761px){.cookie-banner:not([hidden]){display:flex;align-items:center;gap:22px;bottom:12px;max-width:640px;padding:16px 18px 16px 22px;font-size:15px}.cookie-banner p{margin:0}.cb-actions{flex:none}.cb-actions button{padding:0 18px}}
+/* Promesse sous le nom de chaque offre */
+.plan h3 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;line-height:1.35;margin-top:6px;opacity:.78}

@@ -1,8 +1,8 @@
 <?php
-/* Mini formulaires des pages site-essentiel, diagnostic-express, site-sur-mesure, communes et contact :
+/* Mini formulaires des pages site-essentiel, analyse-gratuite, site-sur-mesure, communes et contact :
    - type « diagnostic » (par défaut) : adresse du site, nom, contact ;
    - type « rendez-vous » (Site essentiel) : nom, contact ;
-   - type « express » (diagnostic-express.html) : adresse du site, nom,
+   - type « express » (analyse-gratuite.html) : adresse du site, nom,
      e-mail obligatoire, téléphone facultatif ;
    - type « projet » (contact, site sur mesure, communes) : nom, contact, entreprise facultative, description du projet.
    Envoie la demande par e-mail à Didier, puis répond en JSON (envoi en JS)
@@ -40,7 +40,7 @@ function reponse($ok, $message, $json) {
     echo json_encode(["ok" => $ok, "message" => $message]);
   } else {
     global $type;
-    $pages = ["diagnostic-express" => "diagnostic-express", "sur-mesure" => "site-sur-mesure", "communes" => "communes"];
+    $pages = ["analyse-gratuite" => "analyse-gratuite", "diagnostic-express" => "analyse-gratuite", "sur-mesure" => "site-sur-mesure", "communes" => "communes"];
     $page = $pages[$_POST["page"] ?? ""] ?? ($type === "projet" ? "contact" : RETOUR);
     header("Location: " . $page . "?envoi=" . ($ok ? "ok" : "erreur") . "#" . $ancre, true, 303);
   }
@@ -75,7 +75,7 @@ $formule = $propre("formule", 40);
 $entreprise = $propre("entreprise", 120);
 $telephone = "";
 if ($type === "express") {
-  // e-mail obligatoire (le diagnostic part par e-mail), téléphone facultatif
+  // e-mail obligatoire (l’analyse part par e-mail), téléphone facultatif
   $contact   = $propre("email", 160);
   $telephone = $propre("telephone", 30);
 }
@@ -84,7 +84,7 @@ $message = isset($_POST["message"]) ? mb_substr(trim(str_replace("\r", "", (stri
 $formules = ["Essentiel"];
 
 if ($nom === "" || $contact === "") reponse(false, "Merci de remplir tous les champs.", $json);
-if ($type === "express" && !filter_var($contact, FILTER_VALIDATE_EMAIL)) reponse(false, "Merci d’indiquer un e-mail valable : c’est là que je vous envoie le diagnostic.", $json);
+if ($type === "express" && !filter_var($contact, FILTER_VALIDATE_EMAIL)) reponse(false, "Merci d’indiquer un e-mail valable : c’est là que je vous envoie l’analyse.", $json);
 if (($type === "diagnostic" || $type === "express") && $site === "") reponse(false, "Merci de remplir tous les champs.", $json);
 if ($type === "rendez-vous" && !in_array($formule, $formules, true)) reponse(false, "Merci de choisir une formule.", $json);
 if ($type === "projet" && $message === "") reponse(false, "Merci de décrire votre projet en quelques mots.", $json);
@@ -124,8 +124,8 @@ if ($type === "projet") {
   $sujet = "Site essentiel : " . $nom;
   $corps = "Nouvelle demande de rendez-vous pour un Site essentiel\n\n";
 } elseif ($type === "express") {
-  $sujet = "Diagnostic : " . $site;
-  $corps = "Nouvelle demande de diagnostic\n\n"
+  $sujet = "Analyse gratuite : " . $site;
+  $corps = "Nouvelle demande d’analyse gratuite\n\n"
          . "Site actuel : " . $site . "\n";
 } else {
   $sujet = "Diagnostic gratuit : " . $site;
