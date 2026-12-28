@@ -1,3 +1,6 @@
+# Page affichée quand une adresse n'existe pas
+ErrorDocument 404 /404.html
+
 # Redirige digitalgarage.ch (sans www) vers https://www.digitalgarage.ch (301)
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^digitalgarage\.ch$ [NC]
